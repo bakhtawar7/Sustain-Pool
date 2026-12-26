@@ -1,0 +1,126 @@
+paths:
+  dataset_root: data/raw/greenlens
+  label_workbook: data_label.xlsx
+  processed_dir: data/processed
+  split_file: data/processed/splits.csv
+  metrics_file: experiments/day1_baseline/metrics.json
+  baseline_report: reports/day1_baseline.md
+  depth_report: experiments/day2_depth_inspection.json
+  figures_dir: reports/figures
+
+dataset:
+  image_dir: rgb
+  depth_dir: depthtxt
+  label_sheet: DataLabel
+  image_extension: .jpg
+  expected_image_width: 480
+  expected_image_height: 360
+  depth_width: 160
+  depth_height: 120
+  expected_samples: 378
+  documented_dbh_min_cm: 4.8
+  documented_dbh_max_cm: 155.3
+
+columns:
+  sample_id: Index
+  dbh: GT_D
+  group: Site
+  country: Country
+  conditions:
+    - Non_cylindrical
+    - With_burls
+    - Leaning
+    - Occlusion_level
+    - Country
+    - Site
+    - Lighting
+  integer_conditions:
+    - Non_cylindrical
+    - With_burls
+    - Leaning
+    - Occlusion_level
+
+split:
+  seed: 42
+  method: site_holdout_leave_one_site_out
+  holdout_site: Lu Xi River Ecological Region
+  expected_holdout_samples: 85
+  expected_holdout_fraction: 0.2249
+  cv_folds: 4
+
+baseline:
+  excluded_sample_ids:
+    - 345
+
+dbh_bands:
+  - name: "<10"
+    min: 0
+    max: 10
+  - name: "10-<20"
+    min: 10
+    max: 20
+  - name: "20-<30"
+    min: 20
+    max: 30
+  - name: "30-<50"
+    min: 30
+    max: 50
+  - name: ">=50"
+    min: 50
+    max:
+
+masks:
+  checkpoint: data/processed/sam_vit_b.pth
+  checkpoint_size_bytes: 375042383
+  prompt_overrides: data/processed/mask_prompts.csv
+  review_images_per_sheet: 24
+
+depth:
+  low_confidence_below: 0.5
+  physical_unit: undocumented
+
+model_b:
+  backbone: resnet50
+  image_width: 224
+  image_height: 168
+  batch_size: 8
+  stage1_epochs: 1
+  stage2_epochs: 3
+  seed: 42
+  runs:
+    - name: resnet50_log_baseline
+      backbone: resnet50
+      target: log
+      head_learning_rate: 0.001
+      backbone_learning_rate: 0.00001
+      weight_decay: 0.0001
+    - name: resnet50_raw_target
+      backbone: resnet50
+      target: raw
+      head_learning_rate: 0.001
+      backbone_learning_rate: 0.00001
+      weight_decay: 0.0001
+    - name: resnet50_lower_head_rate
+      backbone: resnet50
+      target: log
+      head_learning_rate: 0.0003
+      backbone_learning_rate: 0.00001
+      weight_decay: 0.0001
+    - name: resnet50_lower_backbone_rate
+      backbone: resnet50
+      target: log
+      head_learning_rate: 0.001
+      backbone_learning_rate: 0.000003
+      weight_decay: 0.0001
+    - name: resnet50_higher_weight_decay
+      backbone: resnet50
+      target: log
+      head_learning_rate: 0.001
+      backbone_learning_rate: 0.00001
+      weight_decay: 0.001
+    - name: convnext_tiny_log_baseline
+      backbone: convnext_tiny
+      target: log
+      head_learning_rate: 0.001
+      backbone_learning_rate: 0.00001
+      weight_decay: 0.0001

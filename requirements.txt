@@ -1,5 +1,6 @@
-torch
-torchvision
+torch==2.7.1
+torchvision==0.22.1
+segment-anything==1.0
 numpy
 pandas
 matplotlib
@@ -7,5 +8,6 @@ scikit-learn
 pillow
 opencv-python
 pyyaml
+openpyxl
 tqdm
 jupyter

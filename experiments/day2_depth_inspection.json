@@ -1,0 +1,58 @@
+{
+  "training_samples": 293,
+  "depth_entries": 5625600,
+  "depth_unit": "undocumented",
+  "depth_min": 0.0,
+  "depth_max": 8.190999984741211,
+  "depth_percentiles_1_5_50_95_99": [
+    0.33399999141693115,
+    0.824999988079071,
+    2.11899995803833,
+    6.815000057220459,
+    7.885000228881836
+  ],
+  "zero_depth_entries": 168,
+  "nonpositive_depth_entries": 168,
+  "confidence_min": 0.0,
+  "confidence_max": 1.0,
+  "confidence_percentiles_1_5_50_95_99": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "confidence_levels": [
+    {
+      "value": 0.0,
+      "count": 466692
+    },
+    {
+      "value": 0.1428571492433548,
+      "count": 158950
+    },
+    {
+      "value": 0.2857142984867096,
+      "count": 58280
+    },
+    {
+      "value": 0.4285714328289032,
+      "count": 16774
+    },
+    {
+      "value": 0.5714285969734192,
+      "count": 3854
+    },
+    {
+      "value": 0.7142857313156128,
+      "count": 146
+    },
+    {
+      "value": 1.0,
+      "count": 4920904
+    }
+  ],
+  "low_confidence_threshold": 0.5,
+  "entries_below_low_confidence_threshold": 700696,
+  "test_set_evaluated": false
+}
