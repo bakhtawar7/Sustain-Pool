@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 data/processed/sam_vit_b.pth
 data/processed/masks/
+data/processed/masks_v2/
 data/processed/splits.csv
 data/processed/mask_prompts.csv
 experiments/**/predictions_*.csv

@@ -18,10 +18,23 @@ def calculate_metrics(y_true, y_pred) -> dict:
 
     errors = [prediction - actual for actual, prediction in zip(truth, predictions)]
     absolute_errors = [abs(error) for error in errors]
+    sorted_absolute_errors = sorted(absolute_errors)
+    count = len(sorted_absolute_errors)
+    if count % 2:
+        median_absolute_error = float(sorted_absolute_errors[count // 2])
+    else:
+        median_absolute_error = float(
+            (
+                sorted_absolute_errors[count // 2 - 1]
+                + sorted_absolute_errors[count // 2]
+            )
+            / 2
+        )
     bias = sum(errors) / len(errors)
     return {
         "n": len(truth),
         "mae_cm": sum(absolute_errors) / len(absolute_errors),
+        "median_absolute_error_cm": median_absolute_error,
         "rmse_cm": sqrt(sum(error * error for error in errors) / len(errors)),
         "mape_percent": (
             sum(error / abs(actual) * 100 for error, actual in zip(absolute_errors, truth))

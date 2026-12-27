@@ -1,0 +1,46 @@
+{
+  "with_sample_345": {
+    "Bechtel Park": {
+      "k": 0.33933787441218943,
+      "centered_r2": 0.833182754670202,
+      "n": 15
+    },
+    "Chulalongkorn Centenary Park": {
+      "k": 0.3450725004732661,
+      "centered_r2": 0.9816425040812669,
+      "n": 16
+    },
+    "Lumphini Park": {
+      "k": 0.2868143699699676,
+      "centered_r2": 0.8529084574668488,
+      "n": 83
+    },
+    "Qingcheng Mountain": {
+      "k": 0.14140770476909822,
+      "centered_r2": -1.2048134340566996,
+      "n": 179
+    }
+  },
+  "without_sample_345": {
+    "Bechtel Park": {
+      "k": 0.33933787441218943,
+      "centered_r2": 0.833182754670202,
+      "n": 15
+    },
+    "Chulalongkorn Centenary Park": {
+      "k": 0.3450725004732661,
+      "centered_r2": 0.9816425040812669,
+      "n": 16
+    },
+    "Lumphini Park": {
+      "k": 0.2868143699699676,
+      "centered_r2": 0.8529084574668488,
+      "n": 83
+    },
+    "Qingcheng Mountain": {
+      "k": 0.14141242163811715,
+      "centered_r2": -1.2349985511033834,
+      "n": 178
+    }
+  }
+}

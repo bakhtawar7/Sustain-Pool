@@ -15,6 +15,7 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result["within_10_percent"], 1.0)
         self.assertEqual(result["bias_cm"], -0.5)
         self.assertAlmostEqual(result["error_std_cm"], 1.5)
+        self.assertEqual(result["median_absolute_error_cm"], 1.5)
 
     def test_report_groups_by_dbh_and_condition(self):
         result = report_metrics(
