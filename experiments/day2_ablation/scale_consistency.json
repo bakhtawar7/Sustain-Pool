@@ -1,0 +1,94 @@
+{
+  "with_sample_345": [
+    {
+      "site": "Bechtel Park",
+      "n": 15,
+      "median_r": 0.3379990824613277,
+      "q1_r": 0.33069861305354853,
+      "q3_r": 0.36562335934050366,
+      "iqr_r": 0.03492474628695513,
+      "share_below_0.5x_median": 0.0,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": -2.5867899928369043
+    },
+    {
+      "site": "Chulalongkorn Centenary Park",
+      "n": 16,
+      "median_r": 0.35191671372579636,
+      "q1_r": 0.33966532485090506,
+      "q3_r": 0.36016992500425044,
+      "iqr_r": 0.020504600153345376,
+      "share_below_0.5x_median": 0.0,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": -3.4596413222684124
+    },
+    {
+      "site": "Lumphini Park",
+      "n": 83,
+      "median_r": 0.3232709163662466,
+      "q1_r": 0.29264961824579494,
+      "q3_r": 0.3552713780022637,
+      "iqr_r": 0.06262175975646878,
+      "share_below_0.5x_median": 0.012048192771084338,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": 4.464150305124832
+    },
+    {
+      "site": "Qingcheng Mountain",
+      "n": 179,
+      "median_r": 0.32456140758148083,
+      "q1_r": 0.29908498088917085,
+      "q3_r": 0.36681980271171627,
+      "iqr_r": 0.06773482182254542,
+      "share_below_0.5x_median": 0.03910614525139665,
+      "share_above_2x_median": 0.0335195530726257,
+      "ratio_median_cv_bias_cm": 4.319476414699703
+    }
+  ],
+  "without_sample_345": [
+    {
+      "site": "Bechtel Park",
+      "n": 15,
+      "median_r": 0.3379990824613277,
+      "q1_r": 0.33069861305354853,
+      "q3_r": 0.36562335934050366,
+      "iqr_r": 0.03492474628695513,
+      "share_below_0.5x_median": 0.0,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": -2.5139224512464127
+    },
+    {
+      "site": "Chulalongkorn Centenary Park",
+      "n": 16,
+      "median_r": 0.35191671372579636,
+      "q1_r": 0.33966532485090506,
+      "q3_r": 0.36016992500425044,
+      "iqr_r": 0.020504600153345376,
+      "share_below_0.5x_median": 0.0,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": -3.4131662286969027
+    },
+    {
+      "site": "Lumphini Park",
+      "n": 83,
+      "median_r": 0.3232709163662466,
+      "q1_r": 0.29264961824579494,
+      "q3_r": 0.3552713780022637,
+      "iqr_r": 0.06262175975646878,
+      "share_below_0.5x_median": 0.012048192771084338,
+      "share_above_2x_median": 0.0,
+      "ratio_median_cv_bias_cm": 4.520489219104996
+    },
+    {
+      "site": "Qingcheng Mountain",
+      "n": 178,
+      "median_r": 0.3247329216733319,
+      "q1_r": 0.2999142774982454,
+      "q3_r": 0.3674949806823855,
+      "iqr_r": 0.06758070318414011,
+      "share_below_0.5x_median": 0.033707865168539325,
+      "share_above_2x_median": 0.033707865168539325,
+      "ratio_median_cv_bias_cm": 4.3184756576721295
+    }
+  ]
+}

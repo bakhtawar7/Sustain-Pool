@@ -1,0 +1,2172 @@
+{
+  "with_sample_345": {
+    "n": 293,
+    "models": {
+      "v1_mask_v1_gradient_boosting": {
+        "overall": {
+          "n": 293,
+          "mae_cm": 9.010195775332749,
+          "median_absolute_error_cm": 2.7655913966432237,
+          "rmse_cm": 22.104984159532926,
+          "mape_percent": 32.556711882879476,
+          "within_10_percent": 0.5051194539249146,
+          "bias_cm": -0.715786588994437,
+          "error_std_cm": 22.09339209474673
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 8.381300975660857,
+            "median_absolute_error_cm": 5.415648435680922,
+            "rmse_cm": 10.801518478310966,
+            "mape_percent": 12.909596927884966,
+            "within_10_percent": 0.5333333333333333,
+            "bias_cm": -0.38675295192625564,
+            "error_std_cm": 10.79459233095301
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 3.6787708902757323,
+            "median_absolute_error_cm": 2.377573564380775,
+            "rmse_cm": 5.156454696312313,
+            "mape_percent": 7.1687730669129195,
+            "within_10_percent": 0.75,
+            "bias_cm": -2.3800494396607026,
+            "error_std_cm": 4.574318495676933
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 13.809666721186133,
+            "median_absolute_error_cm": 4.643120021320314,
+            "rmse_cm": 28.69750957199687,
+            "mape_percent": 29.315148335516376,
+            "within_10_percent": 0.4819277108433735,
+            "bias_cm": -6.8325795731304355,
+            "error_std_cm": 27.87226061896833
+          },
+          "Qingcheng Mountain": {
+            "n": 179,
+            "mae_cm": 7.3139953934900666,
+            "median_absolute_error_cm": 2.2880585732428322,
+            "rmse_cm": 20.14455623198896,
+            "mape_percent": 37.97550249635166,
+            "within_10_percent": 0.49162011173184356,
+            "bias_cm": 2.2416799961336378,
+            "error_std_cm": 20.019440965688815
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 83,
+            "mae_cm": 7.816891760051774,
+            "median_absolute_error_cm": 2.2135535973739167,
+            "rmse_cm": 22.025694171489224,
+            "mape_percent": 67.49972257733032,
+            "within_10_percent": 0.3253012048192771,
+            "bias_cm": 5.852726074533319,
+            "error_std_cm": 21.233859781783718
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.089390095571504,
+            "median_absolute_error_cm": 2.407953310627782,
+            "rmse_cm": 13.271616868485438,
+            "mape_percent": 17.725570918714972,
+            "within_10_percent": 0.5986394557823129,
+            "bias_cm": 1.1332763107548536,
+            "error_std_cm": 13.22314255793036
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 12.257022176886135,
+            "median_absolute_error_cm": 6.588257348327673,
+            "rmse_cm": 20.408236883057,
+            "mape_percent": 16.845033378316156,
+            "within_10_percent": 0.58,
+            "bias_cm": -4.842272390262862,
+            "error_std_cm": 19.825451590656545
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 48.476453322683106,
+            "median_absolute_error_cm": 20.886293011665984,
+            "rmse_cm": 65.74193363132105,
+            "mape_percent": 37.59453952295092,
+            "within_10_percent": 0.3076923076923077,
+            "bias_cm": -47.69074868688122,
+            "error_std_cm": 45.25035168117214
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 286,
+              "mae_cm": 7.972706007310225,
+              "median_absolute_error_cm": 2.6851085393232914,
+              "rmse_cm": 20.09534114391456,
+              "mape_percent": 27.966772557344548,
+              "within_10_percent": 0.5174825174825175,
+              "bias_cm": -0.7350410491058751,
+              "error_std_cm": 20.08189359463979
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 8.381300975660857,
+                "median_absolute_error_cm": 5.415648435680922,
+                "rmse_cm": 10.801518478310966,
+                "mape_percent": 12.909596927884966,
+                "within_10_percent": 0.5333333333333333,
+                "bias_cm": -0.38675295192625564,
+                "error_std_cm": 10.79459233095301
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 3.6787708902757323,
+                "median_absolute_error_cm": 2.377573564380775,
+                "rmse_cm": 5.156454696312313,
+                "mape_percent": 7.1687730669129195,
+                "within_10_percent": 0.75,
+                "bias_cm": -2.3800494396607026,
+                "error_std_cm": 4.574318495676933
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 11.781529236352165,
+                "median_absolute_error_cm": 4.486622592655772,
+                "rmse_cm": 26.165708206099488,
+                "mape_percent": 27.84540587217294,
+                "within_10_percent": 0.5128205128205128,
+                "bias_cm": -5.577563940768534,
+                "error_std_cm": 25.564331917994274
+              },
+              "Qingcheng Mountain": {
+                "n": 177,
+                "mae_cm": 6.6477671682256,
+                "median_absolute_error_cm": 2.2382404330297128,
+                "rmse_cm": 18.39852789539499,
+                "mape_percent": 31.176333166000965,
+                "within_10_percent": 0.4971751412429379,
+                "bias_cm": 1.5181374725939571,
+                "error_std_cm": 18.335787066061105
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 81,
+                "mae_cm": 6.373476906487735,
+                "median_absolute_error_cm": 2.195192511110843,
+                "rmse_cm": 18.439978876361053,
+                "mape_percent": 53.37127157350172,
+                "within_10_percent": 0.3333333333333333,
+                "bias_cm": 4.36081330280833,
+                "error_std_cm": 17.916922958440487
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 4.904880958335218,
+                "median_absolute_error_cm": 2.3829263429844563,
+                "rmse_cm": 13.05053129385836,
+                "mape_percent": 17.34384138479029,
+                "within_10_percent": 0.6027397260273972,
+                "bias_cm": 0.9216705037595494,
+                "error_std_cm": 13.017944942827036
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 12.108603887044572,
+                "median_absolute_error_cm": 6.210309204691562,
+                "rmse_cm": 20.577188987249684,
+                "mape_percent": 16.621595257200656,
+                "within_10_percent": 0.6041666666666666,
+                "bias_cm": -5.033520608665354,
+                "error_std_cm": 19.95205194708381
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 42.41969837910334,
+                "median_absolute_error_cm": 15.844613310165585,
+                "rmse_cm": 62.34818682382999,
+                "mape_percent": 31.39877631108062,
+                "within_10_percent": 0.36363636363636365,
+                "bias_cm": -41.491138354973835,
+                "error_std_cm": 46.53796125989648
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 51.39906344025301,
+              "median_absolute_error_cm": 32.027724132069274,
+              "rmse_cm": 62.87786656649849,
+              "mape_percent": 220.08851861187802,
+              "within_10_percent": 0.0,
+              "bias_cm": 0.07089563841574582,
+              "error_std_cm": 62.87782659859389
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 45.44861148459605,
+                "median_absolute_error_cm": 32.027724132069274,
+                "rmse_cm": 54.684826625686284,
+                "mape_percent": 52.24313076367397,
+                "within_10_percent": 0.0,
+                "bias_cm": -26.41082343797611,
+                "error_std_cm": 47.88422149737238
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 66.27519332939538,
+                "median_absolute_error_cm": 66.27519332939538,
+                "rmse_cm": 79.75973737504995,
+                "mape_percent": 639.7019882323881,
+                "within_10_percent": 0.0,
+                "bias_cm": 66.27519332939538,
+                "error_std_cm": 44.375831882773824
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 66.27519332939538,
+                "median_absolute_error_cm": 66.27519332939538,
+                "rmse_cm": 79.75973737504995,
+                "mape_percent": 639.7019882323881,
+                "within_10_percent": 0.0,
+                "bias_cm": 66.27519332939538,
+                "error_std_cm": 44.375831882773824
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 32.027724132069274,
+                "median_absolute_error_cm": 32.027724132069274,
+                "rmse_cm": 32.027724132069274,
+                "mape_percent": 73.45808287171852,
+                "within_10_percent": 0.0,
+                "bias_cm": 32.027724132069274,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 15.819061133083657,
+                "median_absolute_error_cm": 15.819061133083657,
+                "rmse_cm": 15.821073227390505,
+                "mape_percent": 22.2075482850881,
+                "within_10_percent": 0.0,
+                "bias_cm": -0.25231514860306703,
+                "error_std_cm": 15.819061133083657
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 81.78860551237184,
+                "median_absolute_error_cm": 81.78860551237184,
+                "rmse_cm": 81.93217770264012,
+                "mape_percent": 71.67123718823754,
+                "within_10_percent": 0.0,
+                "bias_cm": -81.78860551237184,
+                "error_std_cm": 4.848273036723349
+              }
+            }
+          }
+        }
+      },
+      "v1_mask_ratio_median": {
+        "overall": {
+          "n": 293,
+          "mae_cm": 10.419829945432582,
+          "median_absolute_error_cm": 2.3198442122405822,
+          "rmse_cm": 45.09283180780922,
+          "mape_percent": 50.22855144231721,
+          "within_10_percent": 0.6245733788395904,
+          "bias_cm": 5.739620691002599,
+          "error_std_cm": 44.72605767078948
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 5.251561742904584,
+            "median_absolute_error_cm": 2.3198442122405822,
+            "rmse_cm": 9.88331631998058,
+            "mape_percent": 8.244420908631689,
+            "within_10_percent": 0.8666666666666667,
+            "bias_cm": 1.1712008631027666,
+            "error_std_cm": 9.813675663025643
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 5.341150653785202,
+            "median_absolute_error_cm": 4.895173269455924,
+            "rmse_cm": 6.642573255133094,
+            "mape_percent": 9.132781322703572,
+            "within_10_percent": 0.625,
+            "bias_cm": -3.8343144001837466,
+            "error_std_cm": 5.424187730006495
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 6.581672432087367,
+            "median_absolute_error_cm": 3.2196993532858933,
+            "rmse_cm": 13.523606293225956,
+            "mape_percent": 12.866073980153597,
+            "within_10_percent": 0.6746987951807228,
+            "bias_cm": 2.194359012770526,
+            "error_std_cm": 13.344388921837279
+          },
+          "Qingcheng Mountain": {
+            "n": 179,
+            "mae_cm": 13.0865895281808,
+            "median_absolute_error_cm": 1.7715788777436146,
+            "rmse_cm": 56.84560203318425,
+            "mape_percent": 74.74464032096907,
+            "within_10_percent": 0.5810055865921788,
+            "bias_cm": 8.622112189163163,
+            "error_std_cm": 56.18791375298291
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 83,
+            "mae_cm": 17.327162043130777,
+            "median_absolute_error_cm": 1.345728941543607,
+            "rmse_cm": 77.31230815895036,
+            "mape_percent": 129.28806034049964,
+            "within_10_percent": 0.4819277108433735,
+            "bias_cm": 16.570326947931544,
+            "error_std_cm": 75.515675576023
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.837367208386566,
+            "median_absolute_error_cm": 2.0696683069904793,
+            "rmse_cm": 21.76437765878605,
+            "mape_percent": 20.721306212633838,
+            "within_10_percent": 0.7006802721088435,
+            "bias_cm": 2.549836185774105,
+            "error_std_cm": 21.61449676258928
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 11.665117235986434,
+            "median_absolute_error_cm": 5.634346363765694,
+            "rmse_cm": 23.111221860611533,
+            "mape_percent": 15.922225252049106,
+            "within_10_percent": 0.66,
+            "bias_cm": -1.8476991769360058,
+            "error_std_cm": 23.037243403713873
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 13.346683307672729,
+            "median_absolute_error_cm": 11.012463292261117,
+            "rmse_cm": 16.004558827189534,
+            "mape_percent": 11.070252959834098,
+            "within_10_percent": 0.5384615384615384,
+            "bias_cm": 1.8408281018038497,
+            "error_std_cm": 15.898341270477864
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 286,
+              "mae_cm": 8.976206736652246,
+              "median_absolute_error_cm": 2.2872812205854522,
+              "rmse_cm": 41.09309175205678,
+              "mape_percent": 38.41947888785658,
+              "within_10_percent": 0.6363636363636364,
+              "bias_cm": 4.181446906064884,
+              "error_std_cm": 40.879795639346305
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 5.251561742904584,
+                "median_absolute_error_cm": 2.3198442122405822,
+                "rmse_cm": 9.88331631998058,
+                "mape_percent": 8.244420908631689,
+                "within_10_percent": 0.8666666666666667,
+                "bias_cm": 1.1712008631027666,
+                "error_std_cm": 9.813675663025643
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 5.341150653785202,
+                "median_absolute_error_cm": 4.895173269455924,
+                "rmse_cm": 6.642573255133094,
+                "mape_percent": 9.132781322703572,
+                "within_10_percent": 0.625,
+                "bias_cm": -3.8343144001837466,
+                "error_std_cm": 5.424187730006495
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 5.182974396462011,
+                "median_absolute_error_cm": 2.9072007991032125,
+                "rmse_cm": 11.210972898491498,
+                "mape_percent": 11.16675946724223,
+                "within_10_percent": 0.7051282051282052,
+                "bias_cm": 0.5144229374453728,
+                "error_std_cm": 11.199164360439621
+              },
+              "Qingcheng Mountain": {
+                "n": 177,
+                "mae_cm": 11.29204117036369,
+                "median_absolute_error_cm": 1.7178976734371503,
+                "rmse_cm": 51.58378546938826,
+                "mape_percent": 55.633745246832504,
+                "within_10_percent": 0.5875706214689266,
+                "bias_cm": 6.777117759718735,
+                "error_std_cm": 51.136656111079226
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 81,
+                "mae_cm": 13.51044705172672,
+                "median_absolute_error_cm": 1.3353210937250672,
+                "rmse_cm": 69.2695024567286,
+                "mape_percent": 88.87396666046128,
+                "within_10_percent": 0.49382716049382713,
+                "bias_cm": 12.734924670226272,
+                "error_std_cm": 68.08880718771913
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.703363732209847,
+                "median_absolute_error_cm": 2.0667465618674044,
+                "rmse_cm": 21.737364553164767,
+                "mape_percent": 20.464183785502392,
+                "within_10_percent": 0.7054794520547946,
+                "bias_cm": 2.393315373826068,
+                "error_std_cm": 21.605209076484122
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 10.946136320906104,
+                "median_absolute_error_cm": 5.634346363765694,
+                "rmse_cm": 22.239532848744993,
+                "mape_percent": 14.781160140715302,
+                "within_10_percent": 0.6666666666666666,
+                "bias_cm": -3.129714109221436,
+                "error_std_cm": 22.018213163763942
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 10.431206107867904,
+                "median_absolute_error_cm": 10.828680141073619,
+                "rmse_cm": 11.926809514306441,
+                "mape_percent": 8.35574027199398,
+                "within_10_percent": 0.6363636363636364,
+                "bias_cm": -3.1666227717953177,
+                "error_std_cm": 11.498751471864152
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 69.4021496184578,
+              "median_absolute_error_cm": 25.401874730187423,
+              "rmse_cm": 126.95546660406677,
+              "mape_percent": 532.7135158102805,
+              "within_10_percent": 0.14285714285714285,
+              "bias_cm": 69.4021496184578,
+              "error_std_cm": 106.30631274291055
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 28.401361787842916,
+                "median_absolute_error_cm": 25.401874730187423,
+                "rmse_cm": 32.79084236692174,
+                "mape_percent": 39.37538038157091,
+                "within_10_percent": 0.2,
+                "bias_cm": 28.401361787842916,
+                "error_std_cm": 16.38908147909351
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 171.904119194995,
+                "median_absolute_error_cm": 171.904119194995,
+                "rmse_cm": 231.78399080710108,
+                "mape_percent": 1766.0588543820545,
+                "within_10_percent": 0.0,
+                "bias_cm": 171.904119194995,
+                "error_std_cm": 155.47601808079364
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 171.904119194995,
+                "median_absolute_error_cm": 171.904119194995,
+                "rmse_cm": 231.78399080710108,
+                "mape_percent": 1766.0588543820545,
+                "within_10_percent": 0.0,
+                "bias_cm": 171.904119194995,
+                "error_std_cm": 155.47601808079364
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 25.401874730187423,
+                "median_absolute_error_cm": 25.401874730187423,
+                "rmse_cm": 25.401874730187423,
+                "mape_percent": 58.26118057382437,
+                "within_10_percent": 0.0,
+                "bias_cm": 25.401874730187423,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 28.92065919791431,
+                "median_absolute_error_cm": 28.92065919791431,
+                "rmse_cm": 38.508319689781686,
+                "mape_percent": 43.30778792406036,
+                "within_10_percent": 0.5,
+                "bias_cm": 28.92065919791431,
+                "error_std_cm": 25.42609204908458
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 29.38180790659927,
+                "median_absolute_error_cm": 29.38180790659927,
+                "rmse_cm": 29.708248898181118,
+                "mape_percent": 26.00007274295475,
+                "within_10_percent": 0.0,
+                "bias_cm": 29.38180790659927,
+                "error_std_cm": 4.3919718505450405
+              }
+            }
+          }
+        }
+      },
+      "v2_mask_v2_gradient_boosting": {
+        "overall": {
+          "n": 293,
+          "mae_cm": 10.607064601638674,
+          "median_absolute_error_cm": 3.5153122753179815,
+          "rmse_cm": 25.19324963283191,
+          "mape_percent": 34.49288560244815,
+          "within_10_percent": 0.3856655290102389,
+          "bias_cm": -1.6769656502837693,
+          "error_std_cm": 25.137374828528802
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 11.342367108570402,
+            "median_absolute_error_cm": 5.935197610213962,
+            "rmse_cm": 16.61212800158665,
+            "mape_percent": 17.58722596172574,
+            "within_10_percent": 0.6,
+            "bias_cm": -8.820845938841199,
+            "error_std_cm": 14.076770711506528
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 5.812909925725815,
+            "median_absolute_error_cm": 3.80813696540668,
+            "rmse_cm": 8.810573848135054,
+            "mape_percent": 11.448582794888981,
+            "within_10_percent": 0.5625,
+            "bias_cm": -4.41441972947704,
+            "error_std_cm": 7.624900654136103
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 17.514216000827872,
+            "median_absolute_error_cm": 5.202564219765456,
+            "rmse_cm": 35.05064016518122,
+            "mape_percent": 29.318953407179386,
+            "within_10_percent": 0.3493975903614458,
+            "bias_cm": -9.02632226618377,
+            "error_std_cm": 33.868464422468435
+          },
+          "Qingcheng Mountain": {
+            "n": 179,
+            "mae_cm": 7.771217512688545,
+            "median_absolute_error_cm": 2.8275152638023897,
+            "rmse_cm": 20.957013170816833,
+            "mape_percent": 40.36847281886765,
+            "within_10_percent": 0.3687150837988827,
+            "bias_cm": 2.5741743984042413,
+            "error_std_cm": 20.79831789372377
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 83,
+            "mae_cm": 7.7677790747244995,
+            "median_absolute_error_cm": 2.303074356522897,
+            "rmse_cm": 22.71531741935467,
+            "mape_percent": 66.7769612895276,
+            "within_10_percent": 0.27710843373493976,
+            "bias_cm": 6.143304019017005,
+            "error_std_cm": 21.868823955392916
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.482243758703572,
+            "median_absolute_error_cm": 2.937654577473886,
+            "rmse_cm": 13.447341088925304,
+            "mape_percent": 19.239591367135464,
+            "within_10_percent": 0.48299319727891155,
+            "bias_cm": 1.2450151214310337,
+            "error_std_cm": 13.389582506908377
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 13.852387179952569,
+            "median_absolute_error_cm": 8.959138255137752,
+            "rmse_cm": 21.735002643569928,
+            "mape_percent": 19.336746684775107,
+            "within_10_percent": 0.38,
+            "bias_cm": -4.392546368219456,
+            "error_std_cm": 21.286518651931647
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 74.2026979654573,
+            "median_absolute_error_cm": 91.33333220458516,
+            "rmse_cm": 84.55201828682034,
+            "mape_percent": 59.14387917529599,
+            "within_10_percent": 0.0,
+            "bias_cm": -74.2026979654573,
+            "error_std_cm": 40.5339784751253
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 286,
+              "mae_cm": 9.483457823988685,
+              "median_absolute_error_cm": 3.4670427523687923,
+              "rmse_cm": 23.195568462624404,
+              "mape_percent": 29.89430709135086,
+              "within_10_percent": 0.3951048951048951,
+              "bias_cm": -1.5434495904537193,
+              "error_std_cm": 23.14416037937052
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 11.342367108570402,
+                "median_absolute_error_cm": 5.935197610213962,
+                "rmse_cm": 16.61212800158665,
+                "mape_percent": 17.58722596172574,
+                "within_10_percent": 0.6,
+                "bias_cm": -8.820845938841199,
+                "error_std_cm": 14.076770711506528
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 5.812909925725815,
+                "median_absolute_error_cm": 3.80813696540668,
+                "rmse_cm": 8.810573848135054,
+                "mape_percent": 11.448582794888981,
+                "within_10_percent": 0.5625,
+                "bias_cm": -4.41441972947704,
+                "error_std_cm": 7.624900654136103
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 15.199368541772223,
+                "median_absolute_error_cm": 4.934167997305475,
+                "rmse_cm": 32.49127426080231,
+                "mape_percent": 27.280078119662537,
+                "within_10_percent": 0.3717948717948718,
+                "bias_cm": -7.330622905397235,
+                "error_std_cm": 31.65351277361709
+              },
+              "Qingcheng Mountain": {
+                "n": 177,
+                "mae_cm": 7.138848169278879,
+                "median_absolute_error_cm": 2.790617362944234,
+                "rmse_cm": 19.33252134954294,
+                "mape_percent": 33.75672328050034,
+                "within_10_percent": 0.3728813559322034,
+                "bias_cm": 1.883081403985713,
+                "error_std_cm": 19.24059214672191
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 81,
+                "mae_cm": 6.385850054237598,
+                "median_absolute_error_cm": 2.2160455758218447,
+                "rmse_cm": 19.3613342417154,
+                "mape_percent": 52.98112559385237,
+                "within_10_percent": 0.2839506172839506,
+                "bias_cm": 4.72126450332745,
+                "error_std_cm": 18.776872080009532
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.331996325870759,
+                "median_absolute_error_cm": 2.9275414708562817,
+                "rmse_cm": 13.301145138464065,
+                "mape_percent": 18.940642216761216,
+                "within_10_percent": 0.4863013698630137,
+                "bias_cm": 1.0657455746442996,
+                "error_std_cm": 13.258380306983668
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 13.252916577094728,
+                "median_absolute_error_cm": 8.651561080101239,
+                "rmse_cm": 21.317894550735762,
+                "mape_percent": 18.44613041399285,
+                "within_10_percent": 0.3958333333333333,
+                "bias_cm": -4.146754948906543,
+                "error_std_cm": 20.91069227620187
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 70.94578399907643,
+                "median_absolute_error_cm": 91.33333220458516,
+                "rmse_cm": 83.04979962265719,
+                "mape_percent": 55.23205740959191,
+                "within_10_percent": 0.0,
+                "bias_cm": -70.94578399907643,
+                "error_std_cm": 43.17366037435211
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 56.51442723133827,
+              "median_absolute_error_cm": 38.53122208027008,
+              "rmse_cm": 67.70652214435857,
+              "mape_percent": 222.37766477013724,
+              "within_10_percent": 0.0,
+              "bias_cm": -7.132050380482953,
+              "error_std_cm": 67.32983735502984
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 53.62583636209596,
+                "median_absolute_error_cm": 38.53122208027008,
+                "rmse_cm": 62.65168116821069,
+                "mape_percent": 61.12540789244222,
+                "within_10_percent": 0.0,
+                "bias_cm": -35.47923229445374,
+                "error_std_cm": 51.63775003811957
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 63.735904404444014,
+                "median_absolute_error_cm": 63.735904404444014,
+                "rmse_cm": 78.93999689693429,
+                "mape_percent": 625.5083069643747,
+                "within_10_percent": 0.0,
+                "bias_cm": 63.735904404444014,
+                "error_std_cm": 46.57528958402266
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 63.735904404444014,
+                "median_absolute_error_cm": 63.735904404444014,
+                "rmse_cm": 78.93999689693429,
+                "mape_percent": 625.5083069643747,
+                "within_10_percent": 0.0,
+                "bias_cm": 63.735904404444014,
+                "error_std_cm": 46.57528958402266
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 27.41836895229418,
+                "median_absolute_error_cm": 27.41836895229418,
+                "rmse_cm": 27.41836895229418,
+                "mape_percent": 62.886167321775645,
+                "within_10_percent": 0.0,
+                "bias_cm": 27.41836895229418,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 28.23968164854073,
+                "median_absolute_error_cm": 28.23968164854073,
+                "rmse_cm": 30.056537127035245,
+                "mape_percent": 40.71153718354931,
+                "within_10_percent": 0.0,
+                "bias_cm": -10.291540431729352,
+                "error_std_cm": 28.23968164854073
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 92.11572478055209,
+                "median_absolute_error_cm": 92.11572478055209,
+                "rmse_cm": 92.37859049009626,
+                "mape_percent": 80.65889888666842,
+                "within_10_percent": 0.0,
+                "bias_cm": -92.11572478055209,
+                "error_std_cm": 6.96399519604131
+              }
+            }
+          }
+        }
+      },
+      "v2_mask_ratio_median": {
+        "overall": {
+          "n": 293,
+          "mae_cm": 8.391995091597822,
+          "median_absolute_error_cm": 2.845669611538039,
+          "rmse_cm": 28.190723170611875,
+          "mape_percent": 36.21532413460058,
+          "within_10_percent": 0.5290102389078498,
+          "bias_cm": 3.5820977559991802,
+          "error_std_cm": 27.96221465743618
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 5.1389596151353185,
+            "median_absolute_error_cm": 5.113926181493625,
+            "rmse_cm": 6.310878388482516,
+            "mape_percent": 8.007599352229098,
+            "within_10_percent": 0.6,
+            "bias_cm": -2.5867899928369043,
+            "error_std_cm": 5.756362008002497
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 4.394566203864755,
+            "median_absolute_error_cm": 3.4570502352382455,
+            "rmse_cm": 5.727535205702901,
+            "mape_percent": 8.484608985609317,
+            "within_10_percent": 0.6875,
+            "bias_cm": -3.459641322268413,
+            "error_std_cm": 4.564596526947266
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 7.5738932325906925,
+            "median_absolute_error_cm": 3.6028602492190203,
+            "rmse_cm": 15.871456459144103,
+            "mape_percent": 13.336456458439331,
+            "within_10_percent": 0.5903614457831325,
+            "bias_cm": 4.464150305124832,
+            "error_std_cm": 15.230708853752045
+          },
+          "Qingcheng Mountain": {
+            "n": 179,
+            "mae_cm": 9.40125122929759,
+            "median_absolute_error_cm": 2.4481036334454984,
+            "rmse_cm": 34.31873290187472,
+            "mape_percent": 51.66646006332022,
+            "within_10_percent": 0.48044692737430167,
+            "bias_cm": 4.319476414699703,
+            "error_std_cm": 34.04581547698735
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 83,
+            "mae_cm": 10.244562871687767,
+            "median_absolute_error_cm": 1.5912109705485218,
+            "rmse_cm": 42.650322508979485,
+            "mape_percent": 80.93334540669531,
+            "within_10_percent": 0.40963855421686746,
+            "bias_cm": 9.039428302743834,
+            "error_std_cm": 41.68139568296048
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.3801139384173915,
+            "median_absolute_error_cm": 2.6228161722611176,
+            "rmse_cm": 17.949319500151663,
+            "mape_percent": 19.654755430289214,
+            "within_10_percent": 0.5986394557823129,
+            "bias_cm": 1.4268209367939506,
+            "error_std_cm": 17.892519457383614
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 12.00270432875186,
+            "median_absolute_error_cm": 5.171730413347717,
+            "rmse_cm": 24.018765129022352,
+            "mape_percent": 16.51105974098479,
+            "within_10_percent": 0.54,
+            "bias_cm": -0.3629210973436321,
+            "error_std_cm": 24.016023122079208
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 16.734144469471342,
+            "median_absolute_error_cm": 12.312611249343647,
+            "rmse_cm": 20.876307203862353,
+            "mape_percent": 13.7554051831158,
+            "within_10_percent": 0.46153846153846156,
+            "bias_cm": 8.283497733730174,
+            "error_std_cm": 19.162564227298034
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 286,
+              "mae_cm": 7.126982325430235,
+              "median_absolute_error_cm": 2.6887101346308935,
+              "rmse_cm": 24.429665363938984,
+              "mape_percent": 27.455797172183182,
+              "within_10_percent": 0.5384615384615384,
+              "bias_cm": 2.199360229869389,
+              "error_std_cm": 24.33046165557302
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 5.1389596151353185,
+                "median_absolute_error_cm": 5.113926181493625,
+                "rmse_cm": 6.310878388482516,
+                "mape_percent": 8.007599352229098,
+                "within_10_percent": 0.6,
+                "bias_cm": -2.5867899928369043,
+                "error_std_cm": 5.756362008002497
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 4.394566203864755,
+                "median_absolute_error_cm": 3.4570502352382455,
+                "rmse_cm": 5.727535205702901,
+                "mape_percent": 8.484608985609317,
+                "within_10_percent": 0.6875,
+                "bias_cm": -3.459641322268413,
+                "error_std_cm": 4.564596526947266
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 5.856611408128702,
+                "median_absolute_error_cm": 3.324192820871029,
+                "rmse_cm": 12.936376656329747,
+                "mape_percent": 11.286819505243523,
+                "within_10_percent": 0.6153846153846154,
+                "bias_cm": 2.547525985312466,
+                "error_std_cm": 12.683057689240043
+              },
+              "Qingcheng Mountain": {
+                "n": 177,
+                "mae_cm": 8.102281365820014,
+                "median_absolute_error_cm": 2.4436901996592084,
+                "rmse_cm": 29.736286807705895,
+                "mape_percent": 37.944171388600054,
+                "within_10_percent": 0.4858757062146893,
+                "bias_cm": 2.96308536687639,
+                "error_std_cm": 29.58828954533781
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 81,
+                "mae_cm": 7.426895679703196,
+                "median_absolute_error_cm": 1.5540914847362766,
+                "rmse_cm": 34.54662702268463,
+                "mape_percent": 51.670242632143214,
+                "within_10_percent": 0.41975308641975306,
+                "bias_cm": 6.1920047016495365,
+                "error_std_cm": 33.987181648663274
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.255272162284348,
+                "median_absolute_error_cm": 2.6005934463671387,
+                "rmse_cm": 17.904404694815366,
+                "mape_percent": 19.418524126307886,
+                "within_10_percent": 0.6027397260273972,
+                "bias_cm": 1.274901811334719,
+                "error_std_cm": 17.858956656176247
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 11.09150526439946,
+                "median_absolute_error_cm": 5.171730413347717,
+                "rmse_cm": 22.73820223981275,
+                "mape_percent": 15.08716212121476,
+                "within_10_percent": 0.5416666666666666,
+                "bias_cm": -1.7893545544500125,
+                "error_std_cm": 22.66768738484574
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 12.461491512036321,
+                "median_absolute_error_cm": 10.343238032505397,
+                "rmse_cm": 14.758957362478997,
+                "mape_percent": 9.798184889230056,
+                "within_10_percent": 0.5454545454545454,
+                "bias_cm": 2.474363551614941,
+                "error_std_cm": 14.55006348583787
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 60.076802395016365,
+              "median_absolute_error_cm": 36.229949841859536,
+              "rmse_cm": 94.23738908685567,
+              "mape_percent": 394.1045685990829,
+              "within_10_percent": 0.14285714285714285,
+              "bias_cm": 60.076802395016365,
+              "error_std_cm": 72.6048436118251
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 34.36348969419773,
+                "median_absolute_error_cm": 36.229949841859536,
+                "rmse_cm": 39.635015336437796,
+                "mape_percent": 45.31079292829391,
+                "within_10_percent": 0.2,
+                "bias_cm": 34.36348969419773,
+                "error_std_cm": 19.750570036240106
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 124.36008414706293,
+                "median_absolute_error_cm": 124.36008414706293,
+                "rmse_cm": 164.78793388739612,
+                "mape_percent": 1266.0890077760553,
+                "within_10_percent": 0.0,
+                "bias_cm": 124.36008414706293,
+                "error_std_cm": 108.11860443888582
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 124.36008414706293,
+                "median_absolute_error_cm": 124.36008414706293,
+                "rmse_cm": 164.78793388739612,
+                "mape_percent": 1266.0890077760553,
+                "within_10_percent": 0.0,
+                "bias_cm": 124.36008414706293,
+                "error_std_cm": 108.11860443888582
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 23.60701325384175,
+                "median_absolute_error_cm": 23.60701325384175,
+                "rmse_cm": 23.60701325384175,
+                "mape_percent": 54.144525811563646,
+                "within_10_percent": 0.0,
+                "bias_cm": 23.60701325384175,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 33.8714818732095,
+                "median_absolute_error_cm": 33.8714818732095,
+                "rmse_cm": 44.87657263775265,
+                "mape_percent": 50.68460261546556,
+                "within_10_percent": 0.5,
+                "bias_cm": 33.8714818732095,
+                "error_std_cm": 29.438571422953437
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 40.23373573536396,
+                "median_absolute_error_cm": 40.23373573536396,
+                "rmse_cm": 40.43245964202682,
+                "mape_percent": 35.520116799487376,
+                "within_10_percent": 0.0,
+                "bias_cm": 40.23373573536396,
+                "error_std_cm": 4.003785893504421
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "without_sample_345": {
+    "n": 292,
+    "models": {
+      "v1_mask_v1_gradient_boosting": {
+        "overall": {
+          "n": 292,
+          "mae_cm": 9.000378310123315,
+          "median_absolute_error_cm": 2.754849523178356,
+          "rmse_cm": 22.163521581825485,
+          "mape_percent": 31.388189984299398,
+          "within_10_percent": 0.5,
+          "bias_cm": -0.6862641083190929,
+          "error_std_cm": 22.15289440415579
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 7.953262948424801,
+            "median_absolute_error_cm": 4.931106784414773,
+            "rmse_cm": 10.046056601791449,
+            "mape_percent": 12.222721033001926,
+            "within_10_percent": 0.5333333333333333,
+            "bias_cm": -0.26135428337268013,
+            "error_std_cm": 10.042656380906413
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 3.3860385140087046,
+            "median_absolute_error_cm": 2.0788669234364114,
+            "rmse_cm": 4.628824636773001,
+            "mape_percent": 6.865801384964415,
+            "within_10_percent": 0.75,
+            "bias_cm": -1.794767564746286,
+            "error_std_cm": 4.266711486207076
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 13.865253809213817,
+            "median_absolute_error_cm": 4.615088803400724,
+            "rmse_cm": 28.826510053953072,
+            "mape_percent": 28.410050996409943,
+            "within_10_percent": 0.4578313253012048,
+            "bias_cm": -6.790685640440883,
+            "error_std_cm": 28.015250675718885
+          },
+          "Qingcheng Mountain": {
+            "n": 178,
+            "mae_cm": 7.324824943487358,
+            "median_absolute_error_cm": 2.2631495031362725,
+            "rmse_cm": 20.19702816124922,
+            "mape_percent": 36.596200028421,
+            "within_10_percent": 0.4943820224719101,
+            "bias_cm": 2.224013392213197,
+            "error_std_cm": 20.07420511446345
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 82,
+            "mae_cm": 7.794416308022019,
+            "median_absolute_error_cm": 2.20437305424238,
+            "rmse_cm": 22.039169450247634,
+            "mape_percent": 63.76669745056249,
+            "within_10_percent": 0.34146341463414637,
+            "bias_cm": 5.788921432001357,
+            "error_std_cm": 21.265309278513772
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.109478052334116,
+            "median_absolute_error_cm": 2.3578993753411304,
+            "rmse_cm": 13.288245642833868,
+            "mape_percent": 17.804566246602796,
+            "within_10_percent": 0.5918367346938775,
+            "bias_cm": 1.2616396298928398,
+            "error_std_cm": 13.228217480393083
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 12.084349234020653,
+            "median_absolute_error_cm": 6.455458481467865,
+            "rmse_cm": 20.362621882808394,
+            "mape_percent": 16.558573231280853,
+            "within_10_percent": 0.54,
+            "bias_cm": -4.782183903416864,
+            "error_std_cm": 19.79310705917916
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 48.74289183877344,
+            "median_absolute_error_cm": 21.121557525346603,
+            "rmse_cm": 66.16911727741193,
+            "mape_percent": 37.790952665742005,
+            "within_10_percent": 0.3076923076923077,
+            "bias_cm": -47.80250057513005,
+            "error_std_cm": 45.75230070757739
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 285,
+              "mae_cm": 7.9500729117665445,
+              "median_absolute_error_cm": 2.6889340525432956,
+              "rmse_cm": 20.145090139804356,
+              "mape_percent": 26.73993272263528,
+              "within_10_percent": 0.512280701754386,
+              "bias_cm": -0.6943601461428572,
+              "error_std_cm": 20.13311999488135
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 7.953262948424801,
+                "median_absolute_error_cm": 4.931106784414773,
+                "rmse_cm": 10.046056601791449,
+                "mape_percent": 12.222721033001926,
+                "within_10_percent": 0.5333333333333333,
+                "bias_cm": -0.26135428337268013,
+                "error_std_cm": 10.042656380906413
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 3.3860385140087046,
+                "median_absolute_error_cm": 2.0788669234364114,
+                "rmse_cm": 4.628824636773001,
+                "mape_percent": 6.865801384964415,
+                "within_10_percent": 0.75,
+                "bias_cm": -1.794767564746286,
+                "error_std_cm": 4.266711486207076
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 11.808035463089679,
+                "median_absolute_error_cm": 4.360546869670003,
+                "rmse_cm": 26.291473468961378,
+                "mape_percent": 26.83291743208248,
+                "within_10_percent": 0.48717948717948717,
+                "bias_cm": -5.494615942555664,
+                "error_std_cm": 25.710907662175465
+              },
+              "Qingcheng Mountain": {
+                "n": 176,
+                "mae_cm": 6.654934393647494,
+                "median_absolute_error_cm": 2.2258970152018147,
+                "rmse_cm": 18.446254712395746,
+                "mape_percent": 29.74272516246683,
+                "within_10_percent": 0.5,
+                "bias_cm": 1.4961590747452176,
+                "error_std_cm": 18.385478534366186
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 80,
+                "mae_cm": 6.332396882487684,
+                "median_absolute_error_cm": 2.1051460163449773,
+                "rmse_cm": 18.407273620901147,
+                "mape_percent": 49.36831518101685,
+                "within_10_percent": 0.35,
+                "bias_cm": 4.276764634566506,
+                "error_std_cm": 17.903547313737704
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 4.924998794554225,
+                "median_absolute_error_cm": 2.35529707644117,
+                "rmse_cm": 13.067293101724506,
+                "mape_percent": 17.42313073691511,
+                "within_10_percent": 0.5958904109589042,
+                "bias_cm": 1.0508053144249945,
+                "error_std_cm": 13.024974364564141
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 11.879054836234998,
+                "median_absolute_error_cm": 6.2033794287186055,
+                "rmse_cm": 20.487482305541057,
+                "mape_percent": 16.247071889463193,
+                "within_10_percent": 0.5625,
+                "bias_cm": -4.911289617483219,
+                "error_std_cm": 19.890102199663517
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 42.72132482820487,
+                "median_absolute_error_cm": 15.45220594509064,
+                "rmse_cm": 62.868065997754464,
+                "mape_percent": 31.616279380533502,
+                "within_10_percent": 0.36363636363636365,
+                "bias_cm": -41.60995333480814,
+                "error_std_cm": 47.127545085364886
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 51.76281238607755,
+              "median_absolute_error_cm": 32.043449688198244,
+              "rmse_cm": 62.992863530050165,
+              "mape_percent": 220.63866420919547,
+              "within_10_percent": 0.0,
+              "bias_cm": -0.3566397112086851,
+              "error_std_cm": 62.99185394820439
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 45.957860008750416,
+                "median_absolute_error_cm": 32.043449688198244,
+                "rmse_cm": 54.869799667457855,
+                "mape_percent": 53.01333459991842,
+                "within_10_percent": 0.0,
+                "bias_cm": -27.00937292745031,
+                "error_std_cm": 47.76179110557802
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 66.27519332939538,
+                "median_absolute_error_cm": 66.27519332939538,
+                "rmse_cm": 79.75973737504995,
+                "mape_percent": 639.7019882323881,
+                "within_10_percent": 0.0,
+                "bias_cm": 66.27519332939538,
+                "error_std_cm": 44.375831882773824
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 66.27519332939538,
+                "median_absolute_error_cm": 66.27519332939538,
+                "rmse_cm": 79.75973737504995,
+                "mape_percent": 639.7019882323881,
+                "within_10_percent": 0.0,
+                "bias_cm": 66.27519332939538,
+                "error_std_cm": 44.375831882773824
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 32.043449688198244,
+                "median_absolute_error_cm": 32.043449688198244,
+                "rmse_cm": 32.043449688198244,
+                "mape_percent": 73.49415066100514,
+                "within_10_percent": 0.0,
+                "bias_cm": 32.043449688198244,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 17.011414780876372,
+                "median_absolute_error_cm": 17.011414780876372,
+                "rmse_cm": 17.094528343276682,
+                "mape_percent": 24.034605434904712,
+                "within_10_percent": 0.0,
+                "bias_cm": -1.6836467658243421,
+                "error_std_cm": 17.011414780876372
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 81.86151039690056,
+                "median_absolute_error_cm": 81.86151039690056,
+                "rmse_cm": 81.98245577944259,
+                "mape_percent": 71.75165573438879,
+                "within_10_percent": 0.0,
+                "bias_cm": -81.86151039690056,
+                "error_std_cm": 4.4515358210847324
+              }
+            }
+          }
+        }
+      },
+      "v1_mask_ratio_median": {
+        "overall": {
+          "n": 292,
+          "mae_cm": 10.438020211540726,
+          "median_absolute_error_cm": 2.2943692546663037,
+          "rmse_cm": 45.16913404421631,
+          "mape_percent": 49.55136462111604,
+          "within_10_percent": 0.6267123287671232,
+          "bias_cm": 5.746076586902042,
+          "error_std_cm": 44.802157025770946
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 5.239756430077043,
+            "median_absolute_error_cm": 2.2907768039964793,
+            "rmse_cm": 9.888900916840576,
+            "mape_percent": 8.229405679216322,
+            "within_10_percent": 0.8666666666666667,
+            "bias_cm": 1.1972608593279204,
+            "error_std_cm": 9.81615646665291
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 5.326872705819559,
+            "median_absolute_error_cm": 4.873473769243372,
+            "rmse_cm": 6.625886245157054,
+            "mape_percent": 9.116804365876387,
+            "within_10_percent": 0.625,
+            "bias_cm": -3.813954538419318,
+            "error_std_cm": 5.418128764862656
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 6.5816700886352395,
+            "median_absolute_error_cm": 3.2188259563020836,
+            "rmse_cm": 13.524361853735781,
+            "mape_percent": 12.866271982243248,
+            "within_10_percent": 0.6746987951807228,
+            "bias_cm": 2.1959420736800626,
+            "error_std_cm": 13.344894228124298
+          },
+          "Qingcheng Mountain": {
+            "n": 178,
+            "mae_cm": 13.133690868926397,
+            "median_absolute_error_cm": 1.7447382755903824,
+            "rmse_cm": 57.003967348501064,
+            "mape_percent": 73.77408954942375,
+            "within_10_percent": 0.5842696629213483,
+            "bias_cm": 8.64413219654349,
+            "error_std_cm": 56.344753722397755
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 82,
+            "mae_cm": 17.48123611607149,
+            "median_absolute_error_cm": 1.340525017634337,
+            "rmse_cm": 77.78056490687496,
+            "mape_percent": 127.8473946856348,
+            "within_10_percent": 0.4878048780487805,
+            "bias_cm": 16.71530459243894,
+            "error_std_cm": 75.96324683433811
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.837084104386059,
+            "median_absolute_error_cm": 2.0696683069904793,
+            "rmse_cm": 21.76436447771862,
+            "mape_percent": 20.720751214271424,
+            "within_10_percent": 0.7006802721088435,
+            "bias_cm": 2.550694695172428,
+            "error_std_cm": 21.614382195450307
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 11.660608413891755,
+            "median_absolute_error_cm": 5.623432569330571,
+            "rmse_cm": 23.11204044213773,
+            "mape_percent": 15.915729500522971,
+            "within_10_percent": 0.66,
+            "bias_cm": -1.8375016371651582,
+            "error_std_cm": 23.038880205696312
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 13.33528893943781,
+            "median_absolute_error_cm": 10.975836338490552,
+            "rmse_cm": 15.999684711716421,
+            "mape_percent": 11.059630893829533,
+            "within_10_percent": 0.5384615384615384,
+            "bias_cm": 1.8555652664087854,
+            "error_std_cm": 15.891720750643383
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 285,
+              "mae_cm": 8.989721857059008,
+              "median_absolute_error_cm": 2.268422505729106,
+              "rmse_cm": 41.16412924276459,
+              "mape_percent": 37.68415330371705,
+              "within_10_percent": 0.6385964912280702,
+              "bias_cm": 4.1825375118151635,
+              "error_std_cm": 40.95109175928385
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 5.239756430077043,
+                "median_absolute_error_cm": 2.2907768039964793,
+                "rmse_cm": 9.888900916840576,
+                "mape_percent": 8.229405679216322,
+                "within_10_percent": 0.8666666666666667,
+                "bias_cm": 1.1972608593279204,
+                "error_std_cm": 9.81615646665291
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 5.326872705819559,
+                "median_absolute_error_cm": 4.873473769243372,
+                "rmse_cm": 6.625886245157054,
+                "mape_percent": 9.116804365876387,
+                "within_10_percent": 0.625,
+                "bias_cm": -3.813954538419318,
+                "error_std_cm": 5.418128764862656
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 5.182765169726156,
+                "median_absolute_error_cm": 2.9076582485389233,
+                "rmse_cm": 11.211379912639098,
+                "mape_percent": 11.166711608766342,
+                "within_10_percent": 0.7051282051282052,
+                "bias_cm": 0.5159007435559022,
+                "error_std_cm": 11.199503826881168
+              },
+              "Qingcheng Mountain": {
+                "n": 176,
+                "mae_cm": 11.32948145613016,
+                "median_absolute_error_cm": 1.7162949987985598,
+                "rmse_cm": 51.72890827585855,
+                "mape_percent": 54.543580858143855,
+                "within_10_percent": 0.5909090909090909,
+                "bias_cm": 6.788905071561088,
+                "error_std_cm": 51.281485151480545
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 80,
+                "mae_cm": 13.620664039098404,
+                "median_absolute_error_cm": 1.3186996514457086,
+                "rmse_cm": 69.69911207685321,
+                "mape_percent": 86.89210819322429,
+                "within_10_percent": 0.5,
+                "bias_cm": 12.835584227375037,
+                "error_std_cm": 68.5070361484403
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.703065011973502,
+                "median_absolute_error_cm": 2.0667465618674044,
+                "rmse_cm": 21.73733528179969,
+                "mape_percent": 20.463593616131465,
+                "within_10_percent": 0.7054794520547946,
+                "bias_cm": 2.394166086258408,
+                "error_std_cm": 21.605085371383836
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 10.941318242094736,
+                "median_absolute_error_cm": 5.623432569330571,
+                "rmse_cm": 22.24023369861721,
+                "mape_percent": 14.774220931706374,
+                "within_10_percent": 0.6666666666666666,
+                "bias_cm": -3.1192130610895483,
+                "error_std_cm": 22.020411096267864
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 10.41698534229695,
+                "median_absolute_error_cm": 10.825358738620864,
+                "rmse_cm": 11.917219606836452,
+                "mape_percent": 8.34252394766514,
+                "within_10_percent": 0.6363636363636364,
+                "bias_cm": -3.149960816737352,
+                "error_std_cm": 11.49338374938323
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 69.40445321543926,
+              "median_absolute_error_cm": 25.403871596619332,
+              "rmse_cm": 126.95602043851727,
+              "mape_percent": 532.7163968295034,
+              "within_10_percent": 0.14285714285714285,
+              "bias_cm": 69.40445321543926,
+              "error_std_cm": 106.3054702235549
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 28.40458682361696,
+                "median_absolute_error_cm": 25.403871596619332,
+                "rmse_cm": 32.79384420943629,
+                "mape_percent": 39.37941380848297,
+                "within_10_percent": 0.2,
+                "bias_cm": 28.40458682361696,
+                "error_std_cm": 16.38949863212367
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 171.904119194995,
+                "median_absolute_error_cm": 171.904119194995,
+                "rmse_cm": 231.78399080710108,
+                "mape_percent": 1766.0588543820545,
+                "within_10_percent": 0.0,
+                "bias_cm": 171.904119194995,
+                "error_std_cm": 155.47601808079364
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 171.904119194995,
+                "median_absolute_error_cm": 171.904119194995,
+                "rmse_cm": 231.78399080710108,
+                "mape_percent": 1766.0588543820545,
+                "within_10_percent": 0.0,
+                "bias_cm": 171.904119194995,
+                "error_std_cm": 155.47601808079364
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 25.403871596619332,
+                "median_absolute_error_cm": 25.403871596619332,
+                "rmse_cm": 25.403871596619332,
+                "mape_percent": 58.26576054270489,
+                "within_10_percent": 0.0,
+                "bias_cm": 25.403871596619332,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 28.9235725370202,
+                "median_absolute_error_cm": 28.9235725370202,
+                "rmse_cm": 38.510887495832186,
+                "mape_percent": 43.31193515212128,
+                "within_10_percent": 0.5,
+                "bias_cm": 28.9235725370202,
+                "error_std_cm": 25.426667249413065
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 29.38595872371254,
+                "median_absolute_error_cm": 29.38595872371254,
+                "rmse_cm": 29.712350013362112,
+                "mape_percent": 26.003719097733708,
+                "within_10_percent": 0.0,
+                "bias_cm": 29.38595872371254,
+                "error_std_cm": 4.391944125874367
+              }
+            }
+          }
+        }
+      },
+      "v2_mask_v2_gradient_boosting": {
+        "overall": {
+          "n": 292,
+          "mae_cm": 10.70221426496401,
+          "median_absolute_error_cm": 3.4670427523687923,
+          "rmse_cm": 25.415059586089367,
+          "mape_percent": 33.80889627475293,
+          "within_10_percent": 0.3972602739726027,
+          "bias_cm": -1.683327232603318,
+          "error_std_cm": 25.359252023520906
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 11.62660574324248,
+            "median_absolute_error_cm": 5.444391849200876,
+            "rmse_cm": 17.267445125967466,
+            "mape_percent": 18.061360950956068,
+            "within_10_percent": 0.6,
+            "bias_cm": -9.23517271701002,
+            "error_std_cm": 14.59027916337763
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 5.809374970583523,
+            "median_absolute_error_cm": 4.082866029013875,
+            "rmse_cm": 8.83998457860171,
+            "mape_percent": 12.32162628418191,
+            "within_10_percent": 0.5625,
+            "bias_cm": -4.351364475165656,
+            "error_std_cm": 7.694865466931983
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 17.774293258596515,
+            "median_absolute_error_cm": 4.983911057509527,
+            "rmse_cm": 35.45665473978368,
+            "mape_percent": 31.707110816226788,
+            "within_10_percent": 0.3855421686746988,
+            "bias_cm": -8.861958449801016,
+            "error_std_cm": 34.33132764357103
+          },
+          "Qingcheng Mountain": {
+            "n": 178,
+            "mae_cm": 7.766467074314645,
+            "median_absolute_error_cm": 2.809066313373312,
+            "rmse_cm": 21.00587218875648,
+            "mape_percent": 38.047421795897655,
+            "within_10_percent": 0.3707865168539326,
+            "bias_cm": 2.540227088601777,
+            "error_std_cm": 20.851712465615545
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 82,
+            "mae_cm": 7.995708856339596,
+            "median_absolute_error_cm": 2.1686897020981126,
+            "rmse_cm": 23.183425898312855,
+            "mape_percent": 64.67985967014513,
+            "within_10_percent": 0.2926829268292683,
+            "bias_cm": 6.344889530753772,
+            "error_std_cm": 22.29828722626683
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.469265856713939,
+            "median_absolute_error_cm": 2.9768955431806816,
+            "rmse_cm": 13.447025584347813,
+            "mape_percent": 19.21448726031474,
+            "within_10_percent": 0.4897959183673469,
+            "bias_cm": 1.2701697284402569,
+            "error_std_cm": 13.386902775737884
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 13.921361453506393,
+            "median_absolute_error_cm": 9.10855735581373,
+            "rmse_cm": 21.899852657515623,
+            "mape_percent": 19.426834892893808,
+            "within_10_percent": 0.4,
+            "bias_cm": -4.583583159706408,
+            "error_std_cm": 21.414815241765453
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 74.56525273364426,
+            "median_absolute_error_cm": 94.01179599915262,
+            "rmse_cm": 85.02327659850378,
+            "mape_percent": 59.429065181923065,
+            "within_10_percent": 0.0,
+            "bias_cm": -74.56525273364426,
+            "error_std_cm": 40.853159587887895
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 285,
+              "mae_cm": 9.576234653708715,
+              "median_absolute_error_cm": 3.3805566055694385,
+              "rmse_cm": 23.43852872425259,
+              "mape_percent": 29.174396910499663,
+              "within_10_percent": 0.4070175438596491,
+              "bias_cm": -1.5559748858593323,
+              "error_std_cm": 23.38682472915442
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 11.62660574324248,
+                "median_absolute_error_cm": 5.444391849200876,
+                "rmse_cm": 17.267445125967466,
+                "mape_percent": 18.061360950956068,
+                "within_10_percent": 0.6,
+                "bias_cm": -9.23517271701002,
+                "error_std_cm": 14.59027916337763
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 5.809374970583523,
+                "median_absolute_error_cm": 4.082866029013875,
+                "rmse_cm": 8.83998457860171,
+                "mape_percent": 12.32162628418191,
+                "within_10_percent": 0.5625,
+                "bias_cm": -4.351364475165656,
+                "error_std_cm": 7.694865466931983
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 15.473313592434506,
+                "median_absolute_error_cm": 4.467773654012562,
+                "rmse_cm": 32.96603995407309,
+                "mape_percent": 29.810413063334853,
+                "within_10_percent": 0.41025641025641024,
+                "bias_cm": -7.179385039414578,
+                "error_std_cm": 32.174776156321165
+              },
+              "Qingcheng Mountain": {
+                "n": 176,
+                "mae_cm": 7.130450741017719,
+                "median_absolute_error_cm": 2.759140261583892,
+                "rmse_cm": 19.376482406760285,
+                "mape_percent": 31.371729918983146,
+                "within_10_percent": 0.375,
+                "bias_cm": 1.8448216645581148,
+                "error_std_cm": 19.28846037104745
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 80,
+                "mae_cm": 6.602203967636986,
+                "median_absolute_error_cm": 2.105978012530249,
+                "rmse_cm": 19.877624091926265,
+                "mape_percent": 50.65914848778939,
+                "within_10_percent": 0.3,
+                "bias_cm": 4.910114158911515,
+                "error_std_cm": 19.26163852029168
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.315392445967353,
+                "median_absolute_error_cm": 2.9742640017773248,
+                "rmse_cm": 13.293461911711956,
+                "mape_percent": 18.907253576448046,
+                "within_10_percent": 0.4931506849315068,
+                "bias_cm": 1.0875353853082352,
+                "error_std_cm": 13.248901704814593
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 13.322369228576209,
+                "median_absolute_error_cm": 8.753758303781598,
+                "rmse_cm": 21.498706556043846,
+                "mape_percent": 18.538684353099335,
+                "within_10_percent": 0.4166666666666667,
+                "bias_cm": -4.364845888014586,
+                "error_std_cm": 21.050950191304068
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 71.41177625573937,
+                "median_absolute_error_cm": 94.01179599915262,
+                "rmse_cm": 83.65157103313037,
+                "mape_percent": 55.605033578097185,
+                "within_10_percent": 0.0,
+                "bias_cm": -71.41177625573937,
+                "error_std_cm": 43.565393930401605
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 56.54566986607248,
+              "median_absolute_error_cm": 38.13045253214091,
+              "rmse_cm": 67.65590978653488,
+              "mape_percent": 222.49922753363634,
+              "within_10_percent": 0.0,
+              "bias_cm": -6.868387064322745,
+              "error_std_cm": 67.30636959588884
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 53.66957605072387,
+                "median_absolute_error_cm": 38.13045253214091,
+                "rmse_cm": 62.57508878640163,
+                "mape_percent": 61.295595761341,
+                "within_10_percent": 0.0,
+                "bias_cm": -35.11010365182945,
+                "error_std_cm": 51.796933868558654
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 63.735904404444014,
+                "median_absolute_error_cm": 63.735904404444014,
+                "rmse_cm": 78.93999689693429,
+                "mape_percent": 625.5083069643747,
+                "within_10_percent": 0.0,
+                "bias_cm": 63.735904404444014,
+                "error_std_cm": 46.57528958402266
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 63.735904404444014,
+                "median_absolute_error_cm": 63.735904404444014,
+                "rmse_cm": 78.93999689693429,
+                "mape_percent": 625.5083069643747,
+                "within_10_percent": 0.0,
+                "bias_cm": 63.735904404444014,
+                "error_std_cm": 46.57528958402266
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 27.934783825715407,
+                "median_absolute_error_cm": 27.934783825715407,
+                "rmse_cm": 27.934783825715407,
+                "mape_percent": 64.07060510485185,
+                "within_10_percent": 0.0,
+                "bias_cm": 27.934783825715407,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 28.297174851830775,
+                "median_absolute_error_cm": 28.297174851830775,
+                "rmse_cm": 29.95702679728363,
+                "mape_percent": 40.7424478479612,
+                "within_10_percent": 0.0,
+                "bias_cm": -9.833277680310132,
+                "error_std_cm": 28.297174851830775
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 91.90937336212119,
+                "median_absolute_error_cm": 91.90937336212119,
+                "rmse_cm": 92.20360520791593,
+                "mape_percent": 80.46123900296536,
+                "within_10_percent": 0.0,
+                "bias_cm": -91.90937336212119,
+                "error_std_cm": 7.360156351561358
+              }
+            }
+          }
+        }
+      },
+      "v2_mask_ratio_median": {
+        "overall": {
+          "n": 292,
+          "mae_cm": 8.407130764337543,
+          "median_absolute_error_cm": 2.804992763874049,
+          "rmse_cm": 28.24346924944411,
+          "mape_percent": 35.52880724688602,
+          "within_10_percent": 0.5308219178082192,
+          "bias_cm": 3.601266355559955,
+          "error_std_cm": 28.012933368010692
+        },
+        "by_site": {
+          "Bechtel Park": {
+            "n": 15,
+            "mae_cm": 5.110626553019476,
+            "median_absolute_error_cm": 5.188747674990864,
+            "rmse_cm": 6.284228400399226,
+            "mape_percent": 7.962833009667714,
+            "within_10_percent": 0.6,
+            "bias_cm": -2.5139224512464127,
+            "error_std_cm": 5.759489603906187
+          },
+          "Chulalongkorn Centenary Park": {
+            "n": 16,
+            "mae_cm": 4.355830563612777,
+            "median_absolute_error_cm": 3.4094763769709715,
+            "rmse_cm": 5.693019231065036,
+            "mape_percent": 8.41459854607264,
+            "within_10_percent": 0.6875,
+            "bias_cm": -3.413166228696903,
+            "error_std_cm": 4.556398167473875
+          },
+          "Lumphini Park": {
+            "n": 83,
+            "mae_cm": 7.592808879455485,
+            "median_absolute_error_cm": 3.5656812787017316,
+            "rmse_cm": 15.911655438934451,
+            "mape_percent": 13.358502048331008,
+            "within_10_percent": 0.5903614457831325,
+            "bias_cm": 4.520489219104995,
+            "error_std_cm": 15.256013765965468
+          },
+          "Qingcheng Mountain": {
+            "n": 178,
+            "mae_cm": 9.42879976898124,
+            "median_absolute_error_cm": 2.4458969165523534,
+            "rmse_cm": 34.41334770963967,
+            "mape_percent": 50.626853787623965,
+            "within_10_percent": 0.48314606741573035,
+            "bias_cm": 4.3184756576721295,
+            "error_std_cm": 34.14131322281929
+          }
+        },
+        "by_dbh_band": {
+          "<20": {
+            "n": 82,
+            "mae_cm": 10.315156254152972,
+            "median_absolute_error_cm": 1.5702385935724066,
+            "rmse_cm": 42.90681500111267,
+            "mape_percent": 79.03502655090784,
+            "within_10_percent": 0.4146341463414634,
+            "bias_cm": 9.096902899838032,
+            "error_std_cm": 41.931385991529375
+          },
+          "20-<50": {
+            "n": 147,
+            "mae_cm": 5.378165547364104,
+            "median_absolute_error_cm": 2.6228161722611176,
+            "rmse_cm": 17.94974100451219,
+            "mape_percent": 19.648936148856123,
+            "within_10_percent": 0.5986394557823129,
+            "bias_cm": 1.4372599658422238,
+            "error_std_cm": 17.892106804947634
+          },
+          "50-100": {
+            "n": 50,
+            "mae_cm": 12.009707972510089,
+            "median_absolute_error_cm": 5.18306049971925,
+            "rmse_cm": 24.040783192680703,
+            "mape_percent": 16.52072393420594,
+            "within_10_percent": 0.54,
+            "bias_cm": -0.2997194519643597,
+            "error_std_cm": 24.038914800123425
+          },
+          ">100": {
+            "n": 13,
+            "mae_cm": 16.766433558307007,
+            "median_absolute_error_cm": 12.225613739679474,
+            "rmse_cm": 20.947889855601705,
+            "mape_percent": 13.777671409548267,
+            "within_10_percent": 0.46153846153846156,
+            "bias_cm": 8.410191973553804,
+            "error_std_cm": 19.185483063253635
+          }
+        },
+        "abstention": {
+          "non_flagged": {
+            "overall": {
+              "n": 285,
+              "mae_cm": 7.136014308762136,
+              "median_absolute_error_cm": 2.671128729695198,
+              "rmse_cm": 24.474622945540816,
+              "mape_percent": 26.719162326081562,
+              "within_10_percent": 0.5403508771929825,
+              "bias_cm": 2.212111125032116,
+              "error_std_cm": 24.374448356771115
+            },
+            "by_site": {
+              "Bechtel Park": {
+                "n": 15,
+                "mae_cm": 5.110626553019476,
+                "median_absolute_error_cm": 5.188747674990864,
+                "rmse_cm": 6.284228400399226,
+                "mape_percent": 7.962833009667714,
+                "within_10_percent": 0.6,
+                "bias_cm": -2.5139224512464127,
+                "error_std_cm": 5.759489603906187
+              },
+              "Chulalongkorn Centenary Park": {
+                "n": 16,
+                "mae_cm": 4.355830563612777,
+                "median_absolute_error_cm": 3.4094763769709715,
+                "rmse_cm": 5.693019231065036,
+                "mape_percent": 8.41459854607264,
+                "within_10_percent": 0.6875,
+                "bias_cm": -3.413166228696903,
+                "error_std_cm": 4.556398167473875
+              },
+              "Lumphini Park": {
+                "n": 78,
+                "mae_cm": 5.869297437174068,
+                "median_absolute_error_cm": 3.3075007670117316,
+                "rmse_cm": 12.966750276139411,
+                "mape_percent": 11.301067082129636,
+                "within_10_percent": 0.6153846153846154,
+                "bias_cm": 2.6000342088523927,
+                "error_std_cm": 12.7034024905361
+              },
+              "Qingcheng Mountain": {
+                "n": 176,
+                "mae_cm": 8.122762446503039,
+                "median_absolute_error_cm": 2.427834529986777,
+                "rmse_cm": 29.818718075981693,
+                "mape_percent": 36.81478385593725,
+                "within_10_percent": 0.48863636363636365,
+                "bias_cm": 2.9543664702926886,
+                "error_std_cm": 29.67200138942582
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 80,
+                "mae_cm": 7.464033056830223,
+                "median_absolute_error_cm": 1.544134009079826,
+                "rmse_cm": 34.75835243515261,
+                "mape_percent": 49.35867702027916,
+                "within_10_percent": 0.425,
+                "bias_cm": 6.21532336865741,
+                "error_std_cm": 34.19814058438412
+              },
+              "20-<50": {
+                "n": 146,
+                "mae_cm": 5.252855223949164,
+                "median_absolute_error_cm": 2.5801624289161644,
+                "rmse_cm": 17.90422912468249,
+                "mape_percent": 19.411620945182563,
+                "within_10_percent": 0.6027397260273972,
+                "bias_cm": 1.2849571384442586,
+                "error_std_cm": 17.85805996466273
+              },
+              "50-100": {
+                "n": 48,
+                "mae_cm": 11.094448779945255,
+                "median_absolute_error_cm": 5.18306049971925,
+                "rmse_cm": 22.75466691721385,
+                "mape_percent": 15.091020296112811,
+                "within_10_percent": 0.5416666666666666,
+                "bias_cm": -1.7278714538822957,
+                "error_std_cm": 22.688969274786484
+              },
+              ">100": {
+                "n": 11,
+                "mae_cm": 12.4719117560764,
+                "median_absolute_error_cm": 10.22841670126607,
+                "rmse_cm": 14.803061291829383,
+                "mape_percent": 9.80013355462206,
+                "within_10_percent": 0.5454545454545454,
+                "bias_cm": 2.5963535195498895,
+                "error_std_cm": 14.57359159614329
+              }
+            }
+          },
+          "flagged": {
+            "overall": {
+              "n": 7,
+              "mae_cm": 60.159729312764846,
+              "median_absolute_error_cm": 36.38384881808838,
+              "rmse_cm": 94.27124630426226,
+              "mape_percent": 394.20720759392464,
+              "within_10_percent": 0.14285714285714285,
+              "bias_cm": 60.159729312764846,
+              "error_std_cm": 72.5801270925709
+            },
+            "by_site": {
+              "Lumphini Park": {
+                "n": 5,
+                "mae_cm": 34.479587379045604,
+                "median_absolute_error_cm": 36.38384881808838,
+                "rmse_cm": 39.747575645713304,
+                "mape_percent": 45.45448752107241,
+                "within_10_percent": 0.2,
+                "bias_cm": 34.479587379045604,
+                "error_std_cm": 19.7744234778782
+              },
+              "Qingcheng Mountain": {
+                "n": 2,
+                "mae_cm": 124.36008414706293,
+                "median_absolute_error_cm": 124.36008414706293,
+                "rmse_cm": 164.78793388739612,
+                "mape_percent": 1266.0890077760553,
+                "within_10_percent": 0.0,
+                "bias_cm": 124.36008414706293,
+                "error_std_cm": 108.11860443888582
+              }
+            },
+            "by_dbh_band": {
+              "<20": {
+                "n": 2,
+                "mae_cm": 124.36008414706293,
+                "median_absolute_error_cm": 124.36008414706293,
+                "rmse_cm": 164.78793388739612,
+                "mape_percent": 1266.0890077760553,
+                "within_10_percent": 0.0,
+                "bias_cm": 124.36008414706293,
+                "error_std_cm": 108.11860443888582
+              },
+              "20-<50": {
+                "n": 1,
+                "mae_cm": 23.673472765945142,
+                "median_absolute_error_cm": 23.673472765945142,
+                "rmse_cm": 23.673472765945142,
+                "mape_percent": 54.296955885195274,
+                "within_10_percent": 0.0,
+                "bias_cm": 23.673472765945142,
+                "error_std_cm": 0.0
+              },
+              "50-100": {
+                "n": 2,
+                "mae_cm": 33.975928594066104,
+                "median_absolute_error_cm": 33.975928594066104,
+                "rmse_cm": 44.97093079553348,
+                "mape_percent": 50.833611248440995,
+                "within_10_percent": 0.5,
+                "bias_cm": 33.975928594066104,
+                "error_std_cm": 29.462194296888043
+              },
+              ">100": {
+                "n": 2,
+                "mae_cm": 40.386303470575335,
+                "median_absolute_error_cm": 40.386303470575335,
+                "rmse_cm": 40.58414901488782,
+                "mape_percent": 35.654129611642404,
+                "within_10_percent": 0.0,
+                "bias_cm": 40.386303470575335,
+                "error_std_cm": 4.0024546524869535
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

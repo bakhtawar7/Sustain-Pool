@@ -1,0 +1,34 @@
+[
+  {
+    "site": "Bechtel Park",
+    "n": 15,
+    "flagged_mask_rule": 0,
+    "low_confidence_rule": 0,
+    "combined_flagged": 0,
+    "non_flagged": 15
+  },
+  {
+    "site": "Chulalongkorn Centenary Park",
+    "n": 16,
+    "flagged_mask_rule": 0,
+    "low_confidence_rule": 0,
+    "combined_flagged": 0,
+    "non_flagged": 16
+  },
+  {
+    "site": "Lumphini Park",
+    "n": 83,
+    "flagged_mask_rule": 5,
+    "low_confidence_rule": 0,
+    "combined_flagged": 5,
+    "non_flagged": 78
+  },
+  {
+    "site": "Qingcheng Mountain",
+    "n": 179,
+    "flagged_mask_rule": 2,
+    "low_confidence_rule": 0,
+    "combined_flagged": 2,
+    "non_flagged": 177
+  }
+]
