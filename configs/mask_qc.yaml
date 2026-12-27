@@ -1,0 +1,15 @@
+# Label-free thresholds derived from v2 mask feature distributions.
+# No DBH values or model errors were used to set these thresholds.
+height_fraction:
+  min: 0.5000
+  max: 1.0000
+width_fraction:
+  min: 0.0875
+  max: 0.74375
+area_fraction:
+  min: 0.028667
+  max: 0.395344
+depth_cv:
+  max: 0.142730
+components:
+  max: 1
