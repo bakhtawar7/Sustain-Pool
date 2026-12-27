@@ -10,6 +10,8 @@ data/processed/splits.csv
 data/processed/mask_prompts.csv
 experiments/**/predictions_*.csv
 experiments/day2_ablation/ablation_predictions_*.csv
+experiments/day2_outliers/*.csv
+experiments/day2_outliers/*.json
 experiments/**/progress.json
 experiments/**/*.tmp
 reports/figures/mask_review_*.png
