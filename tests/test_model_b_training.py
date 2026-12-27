@@ -3,9 +3,28 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import torch.nn as nn
 from PIL import Image
+from unittest.mock import patch
 
 from src.models.model_b import _run_scenario
+
+
+class TinyRegressor(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.features = nn.Conv2d(4, 2, kernel_size=1)
+        self.pool = nn.AdaptiveAvgPool2d(1)
+        self.head = nn.Linear(2, 1)
+
+    def forward(self, inputs):
+        features = self.pool(self.features(inputs)).flatten(1)
+        return self.head(features)
+
+
+def _tiny_model(_backbone):
+    model = TinyRegressor()
+    return model, model.head
 
 
 class ModelBTrainingTests(unittest.TestCase):
@@ -89,20 +108,50 @@ class ModelBTrainingTests(unittest.TestCase):
                 "backbone_learning_rate": 0.00001,
                 "weight_decay": 0.0001,
             }
-            predictions, metrics = _run_scenario(
-                records_by_id,
-                split_by_id,
-                config,
-                run_config,
-                "with_sample_345",
-                "cpu",
-            )
+            progress_document = {
+                "run": run_config,
+                "model_b": config["model_b"],
+                "test_set_evaluated": False,
+                "scenarios": {},
+            }
+            progress_path = root / "progress.json"
+            with patch("src.models.model_b._build_model", side_effect=_tiny_model):
+                predictions, metrics = _run_scenario(
+                    records_by_id,
+                    split_by_id,
+                    config,
+                    run_config,
+                    "with_sample_345",
+                    "cpu",
+                    progress_document,
+                    progress_path,
+                )
+
+            self.assertEqual(progress_document["completed_fold_count"], 2)
+            self.assertEqual(progress_document["completed_epoch_count"], 4)
+            self.assertTrue(progress_path.is_file())
+            with patch(
+                "src.models.model_b._build_model",
+                side_effect=AssertionError("Completed folds should be resumed."),
+            ):
+                resumed_predictions, resumed_metrics = _run_scenario(
+                    records_by_id,
+                    split_by_id,
+                    config,
+                    run_config,
+                    "with_sample_345",
+                    "cpu",
+                    progress_document,
+                    progress_path,
+                )
 
         self.assertEqual(set(predictions), {1, 2})
         self.assertEqual(set(predictions[1]), {1, 2, 3, 4})
         self.assertEqual(set(predictions[2]), {1, 2, 3, 4})
         self.assertEqual(len(metrics[1]), 2)
         self.assertEqual(len(metrics[2]), 2)
+        self.assertEqual(resumed_predictions, predictions)
+        self.assertEqual(resumed_metrics, metrics)
 
 
 if __name__ == "__main__":

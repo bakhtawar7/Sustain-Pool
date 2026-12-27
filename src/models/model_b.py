@@ -228,6 +228,8 @@ def _run_scenario(
     run_config,
     scenario,
     device,
+    progress_document=None,
+    progress_path=None,
 ):
     excluded = (
         set(config["baseline"]["excluded_sample_ids"])
@@ -239,6 +241,12 @@ def _run_scenario(
     epoch_count = config["model_b"]["stage1_epochs"] + config["model_b"]["stage2_epochs"]
     epoch_predictions = {epoch: {} for epoch in range(1, epoch_count + 1)}
     per_fold_metrics = {epoch: [] for epoch in range(1, epoch_count + 1)}
+    if progress_document is not None:
+        scenario_progress = progress_document.setdefault("scenarios", {}).setdefault(
+            scenario, {}
+        )
+    else:
+        scenario_progress = {}
 
     for fold in fold_ids:
         train_ids = [
@@ -253,6 +261,34 @@ def _run_scenario(
         ]
         train_records = [records_by_id[sample_id] for sample_id in train_ids]
         validation_records = [records_by_id[sample_id] for sample_id in validation_ids]
+        cached_fold = scenario_progress.get(str(fold))
+        if cached_fold is not None:
+            expected_ids = set(validation_ids)
+            for epoch in range(1, epoch_count + 1):
+                cached_predictions = {
+                    int(sample_id): float(value)
+                    for sample_id, value in cached_fold["predictions"][
+                        str(epoch)
+                    ].items()
+                }
+                if set(cached_predictions) != expected_ids:
+                    raise ValueError(
+                        f"Saved validation IDs do not match fold {fold}, "
+                        f"scenario {scenario}."
+                    )
+                epoch_predictions[epoch].update(cached_predictions)
+                per_fold_metrics[epoch].append(
+                    cached_fold["metrics"][str(epoch)]
+                )
+            print(
+                f"Resuming {run_config['name']} / {scenario} / fold {fold}: "
+                f"loaded {epoch_count} saved epochs.",
+                flush=True,
+            )
+            continue
+
+        fold_epoch_predictions = {}
+        fold_epoch_metrics = {}
         scale = _training_depth_scale(train_records, config)
         dataset_records = train_records + validation_records
         dataset = RGBDepthDataset(dataset_records, config, scale)
@@ -336,17 +372,22 @@ def _run_scenario(
                     for record, prediction in zip(validation_records, predictions)
                 }
             )
-            per_fold_metrics[epoch].append(
-                {
-                    "fold": fold,
-                    "validation_site": validation_records[0]["site"],
-                    "metrics": metrics,
-                }
-            )
+            fold_epoch_predictions[epoch] = {
+                record["sample_id"]: float(prediction)
+                for record, prediction in zip(validation_records, predictions)
+            }
+            fold_metric = {
+                "fold": fold,
+                "validation_site": validation_records[0]["site"],
+                "metrics": metrics,
+            }
+            fold_epoch_metrics[epoch] = fold_metric
+            per_fold_metrics[epoch].append(fold_metric)
             print(
                 f"{run_config['name']} / {scenario} / fold {fold} / "
                 f"epoch {epoch}/{epoch_count}: "
-                f"MAE {metrics['overall']['mae_cm']:.3f} cm"
+                f"MAE {metrics['overall']['mae_cm']:.3f} cm",
+                flush=True,
             )
 
         for _ in range(config["model_b"]["stage1_epochs"]):
@@ -383,6 +424,44 @@ def _run_scenario(
             scheduler.step()
             record_validation(current_epoch)
 
+        if current_epoch != epoch_count:
+            raise RuntimeError(
+                f"Fold {fold} completed {current_epoch} epochs; expected {epoch_count}."
+            )
+        if progress_document is not None:
+            scenario_progress[str(fold)] = {
+                "predictions": {
+                    str(epoch): {
+                        str(sample_id): prediction
+                        for sample_id, prediction in values.items()
+                    }
+                    for epoch, values in fold_epoch_predictions.items()
+                },
+                "metrics": {
+                    str(epoch): metric
+                    for epoch, metric in fold_epoch_metrics.items()
+                },
+            }
+            progress_document["completed_fold_count"] = sum(
+                len(folds) for folds in progress_document["scenarios"].values()
+            )
+            progress_document["completed_epoch_count"] = (
+                progress_document["completed_fold_count"] * epoch_count
+            )
+            progress_document["planned_fold_count"] = len(fold_ids) * 2
+            progress_document["planned_epoch_count"] = (
+                progress_document["planned_fold_count"] * epoch_count
+            )
+            _write_json_atomic(progress_path, progress_document)
+            print(
+                f"Saved progress for {run_config['name']}: "
+                f"{progress_document['completed_fold_count']}/"
+                f"{progress_document['planned_fold_count']} folds and "
+                f"{progress_document['completed_epoch_count']}/"
+                f"{progress_document['planned_epoch_count']} fold-epochs.",
+                flush=True,
+            )
+
         del model, optimizer, scheduler, dataset, train_loader, validation_loader
 
     return epoch_predictions, per_fold_metrics
@@ -412,6 +491,14 @@ def _write_predictions(path, prediction_map, records_by_id, split_by_id):
             )
 
 
+def _write_json_atomic(path, value):
+    temporary_path = path.with_suffix(path.suffix + ".tmp")
+    temporary_path.write_text(
+        json.dumps(value, indent=2, allow_nan=False), encoding="utf-8"
+    )
+    temporary_path.replace(path)
+
+
 def run_sweep(config=None, output_dir=None):
     config = config or load_config()
     split_path = resolve_path(config, "split_file")
@@ -438,17 +525,71 @@ def run_sweep(config=None, output_dir=None):
     )
     output_root.mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Model B device: {device}; test site is not loaded.")
+    print(
+        f"Model B device: {device}; test site is not loaded.",
+        flush=True,
+    )
     run_results = {}
     for run_config in config["model_b"]["runs"]:
         run_dir = output_root / run_config["name"]
-        run_dir.mkdir(parents=False, exist_ok=False)
-        (run_dir / "config.yaml").write_text(
-            yaml.safe_dump(
-                {"model_b": config["model_b"], "run": run_config}, sort_keys=False
-            ),
-            encoding="utf-8",
-        )
+        run_dir.mkdir(parents=True, exist_ok=True)
+        expected_run_document = {
+            "model_b": config["model_b"],
+            "run": run_config,
+        }
+        config_path = run_dir / "config.yaml"
+        if config_path.is_file():
+            saved_run_document = yaml.safe_load(
+                config_path.read_text(encoding="utf-8")
+            )
+            if saved_run_document != expected_run_document:
+                raise ValueError(
+                    f"Existing run configuration differs for {run_config['name']}; "
+                    f"refusing to overwrite {config_path}."
+                )
+        else:
+            config_path.write_text(
+                yaml.safe_dump(expected_run_document, sort_keys=False),
+                encoding="utf-8",
+            )
+        final_metrics_path = run_dir / "metrics.json"
+        if final_metrics_path.is_file():
+            run_results[run_config["name"]] = json.loads(
+                final_metrics_path.read_text(encoding="utf-8")
+            )
+            print(f"Skipping completed run {run_config['name']}; metrics already saved.")
+            _write_json_atomic(
+                output_root / "sweep_summary.json",
+                {
+                    "test_set_evaluated": False,
+                    "device": device,
+                    "runs": run_results,
+                },
+            )
+            continue
+
+        progress_path = run_dir / "progress.json"
+        if progress_path.is_file():
+            progress_document = json.loads(
+                progress_path.read_text(encoding="utf-8")
+            )
+            if (
+                progress_document.get("run") != run_config
+                or progress_document.get("model_b") != config["model_b"]
+            ):
+                raise ValueError(
+                    f"Existing progress configuration differs for "
+                    f"{run_config['name']}; refusing to resume."
+                )
+        else:
+            progress_document = {
+                "run": run_config,
+                "model_b": config["model_b"],
+                "test_set_evaluated": False,
+                "scenarios": {},
+            }
+            _write_json_atomic(progress_path, progress_document)
+
         epoch_data = {}
         for scenario in ("with_sample_345", "without_sample_345"):
             predictions, fold_metrics = _run_scenario(
@@ -458,6 +599,8 @@ def run_sweep(config=None, output_dir=None):
                 run_config,
                 scenario,
                 device,
+                progress_document,
+                progress_path,
             )
             epoch_data[scenario] = (predictions, fold_metrics)
 
@@ -465,12 +608,7 @@ def run_sweep(config=None, output_dir=None):
         averages = {}
         for epoch, fold_rows in primary_fold_metrics.items():
             averages[epoch] = float(
-                np.mean(
-                    [
-                        row["metrics"]["overall"]["mae_cm"]
-                        for row in fold_rows
-                    ]
-                )
+                np.mean([row["metrics"]["overall"]["mae_cm"] for row in fold_rows])
             )
         best_epoch = min(averages, key=averages.get)
         per_epoch_document = {
@@ -535,33 +673,26 @@ def run_sweep(config=None, output_dir=None):
                 split_by_id,
             )
 
-        (run_dir / "per_epoch_metrics.json").write_text(
-            json.dumps(per_epoch_document, indent=2, allow_nan=False),
-            encoding="utf-8",
+        _write_json_atomic(
+            run_dir / "per_epoch_metrics.json", per_epoch_document
         )
-        (run_dir / "metrics.json").write_text(
-            json.dumps(final_document, indent=2, allow_nan=False),
-            encoding="utf-8",
-        )
+        _write_json_atomic(final_metrics_path, final_document)
         run_results[run_config["name"]] = final_document
-        print(
-            f"Completed {run_config['name']}: selected global epoch {best_epoch}; "
-            f"saved to {run_dir}"
-        )
-
-    summary_path = output_root / "sweep_summary.json"
-    summary_path.write_text(
-        json.dumps(
+        progress_document["complete"] = True
+        _write_json_atomic(progress_path, progress_document)
+        _write_json_atomic(
+            output_root / "sweep_summary.json",
             {
                 "test_set_evaluated": False,
                 "device": device,
                 "runs": run_results,
             },
-            indent=2,
-            allow_nan=False,
-        ),
-        encoding="utf-8",
-    )
+        )
+        print(
+            f"Completed {run_config['name']}: selected global epoch {best_epoch}; "
+            f"saved to {run_dir}"
+        )
+
     return run_results
 
 

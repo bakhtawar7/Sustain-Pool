@@ -1,0 +1,47 @@
+model_b:
+  backbone: resnet50
+  image_width: 224
+  image_height: 168
+  batch_size: 8
+  stage1_epochs: 1
+  stage2_epochs: 3
+  seed: 42
+  runs:
+  - &id001
+    name: resnet50_log_baseline
+    backbone: resnet50
+    target: log
+    head_learning_rate: 0.001
+    backbone_learning_rate: 1.0e-05
+    weight_decay: 0.0001
+  - name: resnet50_raw_target
+    backbone: resnet50
+    target: raw
+    head_learning_rate: 0.001
+    backbone_learning_rate: 1.0e-05
+    weight_decay: 0.0001
+  - name: resnet50_lower_head_rate
+    backbone: resnet50
+    target: log
+    head_learning_rate: 0.0003
+    backbone_learning_rate: 1.0e-05
+    weight_decay: 0.0001
+  - name: resnet50_lower_backbone_rate
+    backbone: resnet50
+    target: log
+    head_learning_rate: 0.001
+    backbone_learning_rate: 3.0e-06
+    weight_decay: 0.0001
+  - name: resnet50_higher_weight_decay
+    backbone: resnet50
+    target: log
+    head_learning_rate: 0.001
+    backbone_learning_rate: 1.0e-05
+    weight_decay: 0.001
+  - name: convnext_tiny_log_baseline
+    backbone: convnext_tiny
+    target: log
+    head_learning_rate: 0.001
+    backbone_learning_rate: 1.0e-05
+    weight_decay: 0.0001
+run: *id001

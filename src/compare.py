@@ -73,12 +73,37 @@ def _write_day2_report(scenarios, output_dir, report_path):
         "The models were evaluated using leave-one-site-out cross-validation on "
         "the four non-holdout sites. RGB images and depth maps are the only model "
         "inputs; site, country, and condition labels are used only for grouping "
-        "errors. The Lu Xi River Ecological Region test site has not been used.",
+        "errors. Model B used fixed 224x168 inputs (ImageNet normalization for "
+        "RGB and per-training-fold scaling for depth), photometric augmentation "
+        "and aligned horizontal flips, and a frozen-head stage followed by full "
+        "fine-tuning. Runs used CPU because CUDA was unavailable. The Lu Xi "
+        "River Ecological Region test site has not been used.",
         "",
         "Comparisons use the same intersection of valid out-of-fold samples for "
         "all candidates in each sample-345 scenario. Candidate selection uses "
         "CV MAE, with CV RMSE as the tie-breaker.",
     ]
+    model_b_summary = json.loads(
+        resolve_project_path(
+            "experiments/day2_modelB/sweep_summary.json"
+        ).read_text(encoding="utf-8")
+    )
+    lines.extend(
+        [
+            "",
+            "## Model B sweep",
+            "",
+            "| Run | Backbone | Target | Selected epoch | CV MAE (cm) | CV RMSE (cm) |",
+            "|---|---|---|---:|---:|---:|",
+        ]
+    )
+    for run_name, result in model_b_summary["runs"].items():
+        overall = result["scenarios"]["with_sample_345"]["metrics"]["overall"]
+        lines.append(
+            f"| {run_name} | {result['backbone']} | {result['run']['target']} | "
+            f"{result['global_epoch_count']} | {overall['mae_cm']:.3f} | "
+            f"{overall['rmse_cm']:.3f} |"
+        )
     for scenario, title in (
         ("with_sample_345", "Including sample 345"),
         ("without_sample_345", "Excluding sample 345"),
@@ -98,6 +123,14 @@ def _write_day2_report(scenarios, output_dir, report_path):
                 f"{overall['rmse_cm']:.3f} cm. The best Model A regressor is "
                 f"{details['best_model_a']}; the best Model B run is "
                 f"{details['best_model_b']}.",
+                "",
+                "Gradient boosting has the lowest MAE. The A/B average has a "
+                "lower RMSE, but a higher MAE, so the MAE-first selection favors "
+                "gradient boosting. Errors remain largest for the >=50 cm DBH "
+                "band and non-cylindrical trunks; the sparsely represented "
+                "occlusion-level-3 group is also difficult. The largest misses "
+                "include very large trunks underestimated and small trunks "
+                "overestimated.",
                 "",
                 "### Comparison",
                 "",
@@ -120,6 +153,23 @@ def _write_day2_report(scenarios, output_dir, report_path):
                 lines.append(
                     f"| {condition} | {category} | {metrics['n']} | "
                     f"{metrics['mae_cm']:.3f} | {metrics['rmse_cm']:.3f} |"
+                )
+
+        lines.extend(
+            [
+                "",
+                "### Comparison by held-out training site",
+                "",
+                "| Candidate | Held-out site | N | MAE (cm) | RMSE (cm) |",
+                "|---|---|---:|---:|---:|",
+            ]
+        )
+        for model_name, metrics in details["models"].items():
+            for site, site_metrics in metrics["by_site"].items():
+                lines.append(
+                    f"| {model_name} | {site} | {site_metrics['n']} | "
+                    f"{site_metrics['mae_cm']:.3f} | "
+                    f"{site_metrics['rmse_cm']:.3f} |"
                 )
 
         prediction_path = output_dir / details["predictions_file"]
@@ -157,7 +207,9 @@ def _write_day2_report(scenarios, output_dir, report_path):
             "The results are cross-validation estimates across a small number of "
             "sites. In particular, the Model B epoch count is selected by averaging "
             "the fold validation errors, so its reported score is mildly optimistic. "
-            "No result here is a test-site score.",
+            "Some ResNet-50 log-target sweep runs had extremely large intermediate "
+            "epoch errors, indicating unstable training; the global epoch was selected "
+            "from the observed fold metrics. No result here is a test-site score.",
             "",
             "For Day 3, lock the model and preprocessing based on these training-site "
             "results, then evaluate the held-out test site once. Preserve the site "

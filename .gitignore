@@ -8,6 +8,8 @@ data/processed/masks/
 data/processed/splits.csv
 data/processed/mask_prompts.csv
 experiments/**/predictions_*.csv
+experiments/**/progress.json
+experiments/**/*.tmp
 reports/figures/mask_review_*.png
 reports/figures/depth_alignment_5.png
 reports/figures/sample_image_depth.png
