@@ -7,6 +7,7 @@ import json
 import cv2
 import numpy as np
 from PIL import Image
+import yaml
 
 from src.data.depth import load_depth_file
 from src.data.greenlens import (
@@ -31,12 +32,13 @@ def _training_split(config):
     return training
 
 
-def _trunk_width(mask):
+def trunk_width_measurement(mask):
+    """Return the median mid-trunk width and representative row."""
     count, labels, stats, _ = cv2.connectedComponentsWithStats(
         mask.astype(np.uint8), connectivity=8
     )
     if count <= 1:
-        return None
+        return None, None
     largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
     top = int(stats[largest, cv2.CC_STAT_TOP])
     height = int(stats[largest, cv2.CC_STAT_HEIGHT])
@@ -44,11 +46,67 @@ def _trunk_width(mask):
     start = top + int(np.ceil(height * 0.25))
     stop = top + int(np.floor(height * 0.75))
     widths = []
+    rows = []
     for y_value in range(start, stop + 1):
         xs = np.flatnonzero(component[y_value])
         if xs.size:
             widths.append(float(xs.max() - xs.min() + 1))
-    return float(np.median(widths)) if widths else None
+            rows.append(y_value)
+    if not widths:
+        return None, None
+    median_width = float(np.median(widths))
+    representative = int(np.argmin(np.abs(np.asarray(widths) - median_width)))
+    return median_width, rows[representative]
+
+
+def extract_v3_features(
+    mask,
+    depth,
+    confidence,
+    cutoff,
+    reference_width=480,
+):
+    """Extract v3 features, normalizing image width to the training resolution."""
+    mask = np.asarray(mask, dtype=bool)
+    if mask.ndim != 2 or depth.shape != confidence.shape:
+        raise ValueError("Mask must be 2D and depth/confidence maps must align.")
+    measured_width, measurement_row = trunk_width_measurement(mask)
+    if measured_width is None:
+        return None
+
+    small_mask = np.asarray(
+        Image.fromarray(mask.astype(np.uint8) * 255).resize(
+            (depth.shape[1], depth.shape[0]),
+            Image.Resampling.NEAREST,
+        )
+    ) > 0
+    valid = small_mask & (confidence >= cutoff) & (depth > 0)
+    if not valid.any():
+        return None
+
+    median_depth = float(np.median(depth[valid]))
+    width_pixels = measured_width * reference_width / mask.shape[1]
+    product = float(width_pixels * median_depth)
+    if not np.isfinite(product) or product <= 0:
+        return None
+    return {
+        "width_pixels": float(width_pixels),
+        "measured_width_pixels": float(measured_width),
+        "measurement_row_pixels": int(measurement_row),
+        "median_depth": median_depth,
+        "width_depth_product": product,
+        "area_fraction": float(mask.sum()) / float(mask.size),
+    }
+
+
+def predict_ratio_median(features, ratio):
+    """Predict DBH with the Model A v3 median-ratio rule."""
+    if features is None:
+        raise ValueError("Cannot predict from unusable v3 features.")
+    prediction = float(ratio) * float(features["width_depth_product"])
+    if not np.isfinite(prediction) or prediction <= 0:
+        raise ValueError("The v3 ratio model produced a non-positive estimate.")
+    return prediction
 
 
 def _v3_features(config, training_ids):
@@ -61,31 +119,23 @@ def _v3_features(config, training_ids):
         if not mask_path.is_file():
             raise FileNotFoundError(f"Missing v3 mask: {mask_path}")
         mask = np.asarray(Image.open(mask_path).convert("L")) > 0
-        width = _trunk_width(mask)
         _, depth_path = sample_paths(config, sample_id)
         depth, confidence = load_depth_file(
             depth_path,
             width=ds["depth_width"],
             height=ds["depth_height"],
         )
-        small_mask = np.asarray(
-            Image.fromarray(mask.astype(np.uint8) * 255).resize(
-                (ds["depth_width"], ds["depth_height"]),
-                Image.Resampling.NEAREST,
-            )
-        ) > 0
-        valid = small_mask & (confidence >= cutoff) & (depth > 0)
-        if width is None or not valid.any():
+        extracted = extract_v3_features(
+            mask,
+            depth,
+            confidence,
+            cutoff,
+            reference_width=ds["expected_image_width"],
+        )
+        if extracted is None:
             features[sample_id] = None
             continue
-        median_depth = float(np.median(depth[valid]))
-        product = float(width * median_depth)
-        features[sample_id] = {
-            "width_pixels": width,
-            "median_depth": median_depth,
-            "width_depth_product": product,
-            "area_fraction": float(mask.sum()) / mask.size,
-        }
+        features[sample_id] = extracted
     return features
 
 
@@ -133,6 +183,7 @@ def _metrics(ids, predictions, records):
 
 def run(config=None):
     config = config or load_config()
+    ds = config["dataset"]
     split = _training_split(config)
     training_ids = set(split)
     records = {
@@ -164,6 +215,7 @@ def run(config=None):
 
     output_dir = resolve_project_path("experiments/day2_mask_v3")
     scenarios = {}
+    all_training_cv_predictions = None
     for scenario, excluded in (
         ("with_sample_345", set()),
         ("without_sample_345", {345}),
@@ -188,11 +240,13 @@ def run(config=None):
             ]
             ratio = float(np.median(ratios))
             for sample_id in val_ids:
-                predictions[sample_id] = (
-                    ratio * features[sample_id]["width_depth_product"]
+                predictions[sample_id] = predict_ratio_median(
+                    features[sample_id], ratio
                 )
         if set(predictions) != set(selected_ids):
             raise ValueError("Incomplete masks_v3 CV predictions.")
+        if scenario == "with_sample_345":
+            all_training_cv_predictions = predictions.copy()
 
         reliable_ids = [
             sample_id for sample_id in selected_ids
@@ -235,6 +289,48 @@ def run(config=None):
         json.dumps(scenarios, indent=2),
         encoding="utf-8",
     )
+
+    deployment_ratios = [
+        records[sample_id]["dbh"]
+        / features[sample_id]["width_depth_product"]
+        for sample_id in usable_ids
+    ]
+    deployment_ratio = float(np.median(deployment_ratios))
+    (output_dir / "model_a_v3_inference.json").write_text(
+        json.dumps({
+            "model": "Model A v3 ratio median",
+            "mask_version": "masks_v3",
+            "training_samples": len(usable_ids),
+            "reference_image_width_px": ds["expected_image_width"],
+            "ratio_median": deployment_ratio,
+        }, indent=2),
+        encoding="utf-8",
+    )
+
+    if all_training_cv_predictions is None:
+        raise RuntimeError("Model A v3 did not produce full training CV predictions.")
+    relative_errors = [
+        abs(
+            all_training_cv_predictions[sample_id]
+            - records[sample_id]["dbh"]
+        ) / abs(records[sample_id]["dbh"])
+        for sample_id in sorted(all_training_cv_predictions)
+    ]
+    p50, p80 = np.quantile(relative_errors, [0.50, 0.80])
+    error_ranges = {
+        "model": "Model A v3 ratio median",
+        "mask_version": "masks_v3",
+        "evaluation": "leave_one_site_out_cross_validation",
+        "training_sites_only": True,
+        "relative_absolute_error": {
+            "p50": float(p50),
+            "p80": float(p80),
+        },
+    }
+    error_ranges_path = resolve_project_path("configs/error_ranges.yaml")
+    with error_ranges_path.open("w", encoding="utf-8") as stream:
+        yaml.safe_dump(error_ranges, stream, sort_keys=False)
+
     print(
         f"Saved masks_v3 ratio-median CV metrics to {output_dir}; "
         f"{len(usable_ids)} usable masks."

@@ -1,0 +1,7 @@
+model: Model A v3 ratio median
+mask_version: masks_v3
+evaluation: leave_one_site_out_cross_validation
+training_sites_only: true
+relative_absolute_error:
+  p50: 0.10266052481777889
+  p80: 0.20484780027623858

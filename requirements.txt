@@ -11,3 +11,4 @@ pyyaml
 openpyxl
 tqdm
 jupyter
+gradio>=6.34,<7

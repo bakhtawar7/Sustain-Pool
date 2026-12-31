@@ -5,7 +5,6 @@ import csv
 import json
 import random
 
-import cv2
 import numpy as np
 import torch
 from PIL import Image, ImageDraw
@@ -23,6 +22,10 @@ from src.data.greenlens import (
     sample_paths,
 )
 from src.data.mask_qc import load_mask_qc_config, mask_passes_qc
+from src.data.mask_inference import (
+    candidate_qc_features,
+    select_sam_mask,
+)
 
 
 def _training_ids(config):
@@ -35,85 +38,6 @@ def _training_ids(config):
     if len(ids) != 293 or len(test_ids) != 85:
         raise ValueError("Unexpected training/holdout counts.")
     return ids
-
-
-def _largest_component(mask):
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(
-        mask.astype(np.uint8), connectivity=8
-    )
-    if count <= 1:
-        return np.zeros_like(mask, dtype=bool)
-    largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-    return labels == largest
-
-
-def _fill_holes(mask):
-    temp = cv2.copyMakeBorder(
-        mask.astype(np.uint8),
-        1, 1, 1, 1,
-        cv2.BORDER_CONSTANT,
-        value=0,
-    )
-    cv2.floodFill(temp, None, (0, 0), 1)
-    filled = np.where(temp[1:-1, 1:-1] == 0, 1, mask.astype(np.uint8))
-    return filled.astype(bool)
-
-
-def _depth_cleanup(mask_480, depth, confidence, cutoff):
-    grid_mask = np.asarray(
-        Image.fromarray(mask_480.astype(np.uint8) * 255).resize(
-            (160, 120), Image.Resampling.NEAREST
-        )
-    ) > 0
-    valid = grid_mask & (confidence >= cutoff) & (depth > 0)
-    if not valid.any():
-        return np.zeros((360, 480), dtype=bool), {"median_depth": None}
-    median_depth = float(np.median(depth[valid]))
-    kept = (
-        grid_mask
-        & (confidence >= cutoff)
-        & (depth > 0)
-        & (depth >= 0.75 * median_depth)
-        & (depth <= 1.25 * median_depth)
-    )
-    kept = _largest_component(kept)
-    if kept.any():
-        kept = _fill_holes(kept)
-    mask_480 = np.asarray(
-        Image.fromarray(kept.astype(np.uint8) * 255).resize(
-            (480, 360), Image.Resampling.NEAREST
-        )
-    ) > 0
-    return mask_480, {"median_depth": median_depth}
-
-
-def _qc_features(mask_480, mask_160, depth, confidence, cutoff):
-    height, width = mask_480.shape
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(
-        mask_480.astype(np.uint8), connectivity=8
-    )
-    components = max(0, count - 1)
-    if components:
-        largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-        component_width = int(stats[largest, cv2.CC_STAT_WIDTH])
-        component_height = int(stats[largest, cv2.CC_STAT_HEIGHT])
-    else:
-        component_width = 0
-        component_height = 0
-    valid = mask_160 & (confidence >= cutoff) & (depth > 0)
-    values = depth[valid]
-    depth_cv = (
-        float(np.std(values) / np.mean(values))
-        if values.size and float(np.mean(values)) != 0
-        else float("inf")
-    )
-    return {
-        "height_fraction": component_height / height,
-        "area_fraction": float(mask_480.sum()) / mask_480.size,
-        "width_fraction": component_width / width,
-        "depth_cv": depth_cv,
-        "components": components,
-    }
 
 
 def _depth_overlay(rgb, depth, confidence, cutoff):
@@ -202,11 +126,17 @@ def run(config=None):
     cutoff = config["depth"]["low_confidence_below"]
     thresholds = load_mask_qc_config()
 
-    model = sam_model_registry["vit_b"](checkpoint=str(checkpoint))
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model.to(device=device)
-    model.eval()
-    predictor = SamPredictor(model)
+    missing_ids = [
+        sample_id for sample_id in ids
+        if not (masks_v3_dir / f"{sample_id}.png").is_file()
+    ]
+    predictor = None
+    if missing_ids:
+        model = sam_model_registry["vit_b"](checkpoint=str(checkpoint))
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model.to(device=device)
+        model.eval()
+        predictor = SamPredictor(model)
 
     summary_rows = []
     unreliable_rows = []
@@ -215,76 +145,44 @@ def run(config=None):
         image_path, depth_path = sample_paths(config, sample_id)
         with Image.open(image_path) as source:
             image = np.asarray(source.convert("RGB"))
-        height, width = image.shape[:2]
-        point_coords = np.asarray([
-            [width * 0.50, height * 0.40],
-            [width * 0.50, height * 0.50],
-            [width * 0.50, height * 0.60],
-        ], dtype=np.float32)
-        point_labels = np.asarray([1, 1, 1], dtype=np.int32)
-        box = np.asarray([
-            width * 0.30,
-            0,
-            width * 0.70,
-            height,
-        ], dtype=np.float32)
-
-        predictor.set_image(image)
-        candidate_masks, scores, _ = predictor.predict(
-            point_coords=point_coords,
-            point_labels=point_labels,
-            box=box,
-            multimask_output=True,
-        )
-
         depth, confidence = load_depth_file(
             depth_path,
             width=ds["depth_width"],
             height=ds["depth_height"],
         )
-        cleaned_candidates = []
-        passing_candidates = []
-        for candidate, score in zip(candidate_masks, scores):
-            mask_480, details = _depth_cleanup(
-                candidate.astype(bool),
-                depth,
-                confidence,
-                cutoff,
-            )
-            mask_160 = np.asarray(
-                Image.fromarray(mask_480.astype(np.uint8) * 255).resize(
-                    (160, 120), Image.Resampling.NEAREST
-                )
-            ) > 0
-            features = _qc_features(
-                mask_480,
-                mask_160,
-                depth,
-                confidence,
-                cutoff,
+        mask_path = masks_v3_dir / f"{sample_id}.png"
+        if mask_path.is_file():
+            mask_480 = np.asarray(Image.open(mask_path).convert("L")) > 0
+            if mask_480.shape != image.shape[:2]:
+                raise ValueError(f"Existing v3 mask has the wrong size: {mask_path}")
+            features = candidate_qc_features(
+                mask_480, depth, confidence, cutoff
             )
             passed, failed = mask_passes_qc(features, thresholds)
-            cleaned_candidates.append({
+            selected = {
                 "mask": mask_480,
-                "score": float(score),
+                "score": None,
                 "features": features,
                 "passed": passed,
                 "failed": failed,
-            })
-            if passed:
-                passing_candidates.append(cleaned_candidates[-1])
-
-        if passing_candidates:
-            selected = max(passing_candidates, key=lambda item: item["score"])
-            unreliable = False
+                "unreliable": not passed,
+            }
         else:
-            selected = max(cleaned_candidates, key=lambda item: item["score"])
-            unreliable = True
+            if predictor is None:
+                raise RuntimeError("SAM predictor was not initialized for a missing mask.")
+            predictor.set_image(image)
+            selected = select_sam_mask(
+                predictor,
+                image,
+                depth,
+                confidence,
+                cutoff,
+                thresholds,
+            )
+            mask_480 = selected["mask"]
+            Image.fromarray(mask_480.astype(np.uint8) * 255).save(mask_path)
+        unreliable = selected["unreliable"]
 
-        mask_480 = selected["mask"]
-        Image.fromarray(mask_480.astype(np.uint8) * 255).save(
-            masks_v3_dir / f"{sample_id}.png"
-        )
         v2_mask = np.asarray(
             Image.open(masks_v2_dir / f"{sample_id}.png").convert("L")
         ) > 0
@@ -301,7 +199,7 @@ def run(config=None):
             unreliable_rows.append({
                 "sample_id": sample_id,
                 "image_path": image_path,
-                "mask_path": masks_v3_dir / f"{sample_id}.png",
+                "mask_path": mask_path,
                 "depth_overlay": _depth_overlay(
                     image, depth, confidence, cutoff
                 ),
@@ -334,7 +232,6 @@ def run(config=None):
         ],
         k=20,
     )
-    random_set = set(random_ids)
     random_rows = []
     for sample_id in random_ids:
         image_path, depth_path = sample_paths(config, sample_id)

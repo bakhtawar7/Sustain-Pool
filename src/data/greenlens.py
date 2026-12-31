@@ -110,10 +110,10 @@ def read_label_records(
             if raw_id is None:
                 continue
             sample_id = int(raw_id)
+            if sample_ids is not None and sample_id not in sample_ids:
+                continue
             site = row[group_column]
             if not include_holdout and site == holdout_site:
-                continue
-            if sample_ids is not None and sample_id not in sample_ids:
                 continue
             raw_dbh = row[dbh_column]
             record = {
