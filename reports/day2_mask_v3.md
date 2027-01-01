@@ -23,7 +23,8 @@ The unreliable IDs are recorded in the local
 `experiments/day2_mask_v3/masks_v3_counts.json`. Contact sheets were created
 under `reports/figures/day2_mask_v3_unreliable/` and
 `reports/figures/day2_mask_v3_random20/` for human review; no visual quality
-judgment is claimed here.
+judgment is claimed here. The sheets are local-only because they contain
+dataset imagery.
 
 ## Model A v3 cross-validation
 

@@ -21,6 +21,7 @@
             "overall": {
               "n": 293,
               "mae_cm": 17.923975160357298,
+              "median_absolute_error_cm": 5.609786440994142,
               "rmse_cm": 43.77395132804974,
               "mape_percent": 69.76931914782041,
               "within_10_percent": 0.2150170648464164,
@@ -31,6 +32,7 @@
               "Bechtel Park": {
                 "n": 15,
                 "mae_cm": 24.092599523495593,
+                "median_absolute_error_cm": 22.2906076492284,
                 "rmse_cm": 26.795763062111682,
                 "mape_percent": 34.96022218479367,
                 "within_10_percent": 0.0,
@@ -40,6 +42,7 @@
               "Chulalongkorn Centenary Park": {
                 "n": 16,
                 "mae_cm": 24.569241249987623,
+                "median_absolute_error_cm": 20.25815097124289,
                 "rmse_cm": 31.155557304129808,
                 "mape_percent": 56.245785712261515,
                 "within_10_percent": 0.125,
@@ -49,6 +52,7 @@
               "Lumphini Park": {
                 "n": 83,
                 "mae_cm": 25.601080960915404,
+                "median_absolute_error_cm": 14.830054593297598,
                 "rmse_cm": 36.37868202786984,
                 "mape_percent": 53.95174993042288,
                 "within_10_percent": 0.07228915662650602,
@@ -58,6 +62,7 @@
               "Qingcheng Mountain": {
                 "n": 179,
                 "mae_cm": 13.253285750706556,
+                "median_absolute_error_cm": 4.217913216287991,
                 "rmse_cm": 48.74347015232956,
                 "mape_percent": 81.22949364200107,
                 "within_10_percent": 0.30726256983240224,
@@ -69,6 +74,7 @@
               "<10": {
                 "n": 28,
                 "mae_cm": 19.42450423116112,
+                "median_absolute_error_cm": 7.622769288163156,
                 "rmse_cm": 54.1657752370994,
                 "mape_percent": 249.16609721553576,
                 "within_10_percent": 0.0,
@@ -78,6 +84,7 @@
               "10-<20": {
                 "n": 55,
                 "mae_cm": 20.474110026567168,
+                "median_absolute_error_cm": 5.304867216077671,
                 "rmse_cm": 71.81907622168946,
                 "mape_percent": 126.2469994992806,
                 "within_10_percent": 0.03636363636363636,
@@ -87,6 +94,7 @@
               "20-<30": {
                 "n": 73,
                 "mae_cm": 8.267120312741257,
+                "median_absolute_error_cm": 3.5305067619754347,
                 "rmse_cm": 25.78876528360178,
                 "mape_percent": 33.6244917160167,
                 "within_10_percent": 0.3013698630136986,
@@ -96,6 +104,7 @@
               "30-<50": {
                 "n": 74,
                 "mae_cm": 5.767459504742211,
+                "median_absolute_error_cm": 3.386021131451212,
                 "rmse_cm": 8.384552676625525,
                 "mape_percent": 14.747011489951458,
                 "within_10_percent": 0.5,
@@ -105,6 +114,7 @@
               ">=50": {
                 "n": 63,
                 "mae_cm": 40.49953596618964,
+                "median_absolute_error_cm": 31.288254185158166,
                 "rmse_cm": 47.44987515945581,
                 "mape_percent": 47.24298524270348,
                 "within_10_percent": 0.031746031746031744,
@@ -117,6 +127,7 @@
                 "Canada": {
                   "n": 15,
                   "mae_cm": 24.092599523495593,
+                  "median_absolute_error_cm": 22.2906076492284,
                   "rmse_cm": 26.795763062111682,
                   "mape_percent": 34.96022218479367,
                   "within_10_percent": 0.0,
@@ -126,6 +137,7 @@
                 "China": {
                   "n": 179,
                   "mae_cm": 13.253285750706556,
+                  "median_absolute_error_cm": 4.217913216287991,
                   "rmse_cm": 48.74347015232956,
                   "mape_percent": 81.22949364200107,
                   "within_10_percent": 0.30726256983240224,
@@ -135,6 +147,7 @@
                 "Thailand": {
                   "n": 99,
                   "mae_cm": 25.43431898743213,
+                  "median_absolute_error_cm": 15.048648622950342,
                   "rmse_cm": 35.58651515402225,
                   "mape_percent": 54.32250318809376,
                   "within_10_percent": 0.08080808080808081,
@@ -146,6 +159,7 @@
                 "0": {
                   "n": 241,
                   "mae_cm": 18.048010010024832,
+                  "median_absolute_error_cm": 5.436436142407604,
                   "rmse_cm": 47.01300238786674,
                   "mape_percent": 72.73411507132562,
                   "within_10_percent": 0.23236514522821577,
@@ -155,6 +169,7 @@
                 "1": {
                   "n": 52,
                   "mae_cm": 17.349121337859685,
+                  "median_absolute_error_cm": 10.89228933372745,
                   "rmse_cm": 23.522058353788772,
                   "mape_percent": 56.028630348498204,
                   "within_10_percent": 0.1346153846153846,
@@ -166,6 +181,7 @@
                 "bright": {
                   "n": 13,
                   "mae_cm": 11.15382144284948,
+                  "median_absolute_error_cm": 3.9932291517743295,
                   "rmse_cm": 14.866397578358862,
                   "mape_percent": 72.49526894522351,
                   "within_10_percent": 0.15384615384615385,
@@ -175,6 +191,7 @@
                 "dim": {
                   "n": 25,
                   "mae_cm": 14.676223485423096,
+                  "median_absolute_error_cm": 7.124172270169446,
                   "rmse_cm": 22.3411423186474,
                   "mape_percent": 44.1991946461311,
                   "within_10_percent": 0.12,
@@ -184,6 +201,7 @@
                 "normal": {
                   "n": 255,
                   "mae_cm": 18.58752727879242,
+                  "median_absolute_error_cm": 5.5283970672070915,
                   "rmse_cm": 46.27637518868665,
                   "mape_percent": 72.13722410929489,
                   "within_10_percent": 0.22745098039215686,
@@ -195,6 +213,7 @@
                 "0": {
                   "n": 250,
                   "mae_cm": 15.23956419302616,
+                  "median_absolute_error_cm": 5.524311083809673,
                   "rmse_cm": 42.94086271256728,
                   "mape_percent": 75.31836901008909,
                   "within_10_percent": 0.2,
@@ -204,6 +223,7 @@
                 "1": {
                   "n": 43,
                   "mae_cm": 33.531015668096465,
+                  "median_absolute_error_cm": 12.308763283037184,
                   "rmse_cm": 48.33389444179603,
                   "mape_percent": 37.50740134393276,
                   "within_10_percent": 0.3023255813953488,
@@ -215,6 +235,7 @@
                 "0": {
                   "n": 214,
                   "mae_cm": 19.02242961716853,
+                  "median_absolute_error_cm": 5.832777986079374,
                   "rmse_cm": 44.857557911833354,
                   "mape_percent": 66.53014912210999,
                   "within_10_percent": 0.21495327102803738,
@@ -224,6 +245,7 @@
                 "1": {
                   "n": 57,
                   "mae_cm": 10.14686784911591,
+                  "median_absolute_error_cm": 5.462971808265749,
                   "rmse_cm": 19.13446105071867,
                   "mape_percent": 29.264729090788265,
                   "within_10_percent": 0.21052631578947367,
@@ -233,6 +255,7 @@
                 "2": {
                   "n": 18,
                   "mae_cm": 7.234270876007427,
+                  "median_absolute_error_cm": 4.708505187742919,
                   "rmse_cm": 9.242341917219523,
                   "mape_percent": 52.23561081850564,
                   "within_10_percent": 0.2222222222222222,
@@ -242,6 +265,7 @@
                 "3": {
                   "n": 4,
                   "mae_cm": 118.08411018572062,
+                  "median_absolute_error_cm": 95.68728986569377,
                   "rmse_cm": 164.63351441300748,
                   "mape_percent": 899.157011317953,
                   "within_10_percent": 0.25,
@@ -253,6 +277,7 @@
                 "Bechtel Park": {
                   "n": 15,
                   "mae_cm": 24.092599523495593,
+                  "median_absolute_error_cm": 22.2906076492284,
                   "rmse_cm": 26.795763062111682,
                   "mape_percent": 34.96022218479367,
                   "within_10_percent": 0.0,
@@ -262,6 +287,7 @@
                 "Chulalongkorn Centenary Park": {
                   "n": 16,
                   "mae_cm": 24.569241249987623,
+                  "median_absolute_error_cm": 20.25815097124289,
                   "rmse_cm": 31.155557304129808,
                   "mape_percent": 56.245785712261515,
                   "within_10_percent": 0.125,
@@ -271,6 +297,7 @@
                 "Lumphini Park": {
                   "n": 83,
                   "mae_cm": 25.601080960915404,
+                  "median_absolute_error_cm": 14.830054593297598,
                   "rmse_cm": 36.37868202786984,
                   "mape_percent": 53.95174993042288,
                   "within_10_percent": 0.07228915662650602,
@@ -280,6 +307,7 @@
                 "Qingcheng Mountain": {
                   "n": 179,
                   "mae_cm": 13.253285750706556,
+                  "median_absolute_error_cm": 4.217913216287991,
                   "rmse_cm": 48.74347015232956,
                   "mape_percent": 81.22949364200107,
                   "within_10_percent": 0.30726256983240224,
@@ -291,6 +319,7 @@
                 "0": {
                   "n": 281,
                   "mae_cm": 18.314953165052383,
+                  "median_absolute_error_cm": 5.554345204975371,
                   "rmse_cm": 44.6495764239044,
                   "mape_percent": 71.33501726252878,
                   "within_10_percent": 0.21708185053380782,
@@ -300,6 +329,7 @@
                 "1": {
                   "n": 12,
                   "mae_cm": 8.768573550414034,
+                  "median_absolute_error_cm": 7.684248749111491,
                   "rmse_cm": 10.153977581350336,
                   "mape_percent": 33.10588829506596,
                   "within_10_percent": 0.16666666666666666,
@@ -316,6 +346,7 @@
             "overall": {
               "n": 293,
               "mae_cm": 9.010195775332749,
+              "median_absolute_error_cm": 2.7655913966432237,
               "rmse_cm": 22.104984159532926,
               "mape_percent": 32.556711882879476,
               "within_10_percent": 0.5051194539249146,
@@ -326,6 +357,7 @@
               "Bechtel Park": {
                 "n": 15,
                 "mae_cm": 8.381300975660857,
+                "median_absolute_error_cm": 5.415648435680922,
                 "rmse_cm": 10.801518478310966,
                 "mape_percent": 12.909596927884966,
                 "within_10_percent": 0.5333333333333333,
@@ -335,6 +367,7 @@
               "Chulalongkorn Centenary Park": {
                 "n": 16,
                 "mae_cm": 3.6787708902757323,
+                "median_absolute_error_cm": 2.377573564380775,
                 "rmse_cm": 5.156454696312313,
                 "mape_percent": 7.1687730669129195,
                 "within_10_percent": 0.75,
@@ -344,6 +377,7 @@
               "Lumphini Park": {
                 "n": 83,
                 "mae_cm": 13.809666721186133,
+                "median_absolute_error_cm": 4.643120021320314,
                 "rmse_cm": 28.69750957199687,
                 "mape_percent": 29.315148335516376,
                 "within_10_percent": 0.4819277108433735,
@@ -353,6 +387,7 @@
               "Qingcheng Mountain": {
                 "n": 179,
                 "mae_cm": 7.3139953934900666,
+                "median_absolute_error_cm": 2.2880585732428322,
                 "rmse_cm": 20.14455623198896,
                 "mape_percent": 37.97550249635166,
                 "within_10_percent": 0.49162011173184356,
@@ -364,6 +399,7 @@
               "<10": {
                 "n": 28,
                 "mae_cm": 8.786967817389469,
+                "median_absolute_error_cm": 1.798886959496667,
                 "rmse_cm": 24.652917161813097,
                 "mape_percent": 108.92464255680429,
                 "within_10_percent": 0.21428571428571427,
@@ -373,6 +409,7 @@
               "10-<20": {
                 "n": 55,
                 "mae_cm": 7.323034858134404,
+                "median_absolute_error_cm": 2.3051936663502453,
                 "rmse_cm": 20.559639553633737,
                 "mape_percent": 46.41067240596175,
                 "within_10_percent": 0.38181818181818183,
@@ -382,6 +419,7 @@
               "20-<30": {
                 "n": 73,
                 "mae_cm": 5.92658145952069,
+                "median_absolute_error_cm": 2.2880585732428322,
                 "rmse_cm": 17.399535445940877,
                 "mape_percent": 24.18803150229167,
                 "within_10_percent": 0.547945205479452,
@@ -391,6 +429,7 @@
               "30-<50": {
                 "n": 74,
                 "mae_cm": 4.263512128432442,
+                "median_absolute_error_cm": 2.633819734734482,
                 "rmse_cm": 7.158122243624872,
                 "mape_percent": 11.350440883564989,
                 "within_10_percent": 0.6486486486486487,
@@ -400,6 +439,7 @@
               ">=50": {
                 "n": 63,
                 "mae_cm": 19.730873048241065,
+                "median_absolute_error_cm": 8.111741819331584,
                 "rmse_cm": 34.962753542526585,
                 "mape_percent": 21.12667750339952,
                 "within_10_percent": 0.5238095238095238,
@@ -412,6 +452,7 @@
                 "Canada": {
                   "n": 15,
                   "mae_cm": 8.381300975660857,
+                  "median_absolute_error_cm": 5.415648435680922,
                   "rmse_cm": 10.801518478310966,
                   "mape_percent": 12.909596927884966,
                   "within_10_percent": 0.5333333333333333,
@@ -421,6 +462,7 @@
                 "China": {
                   "n": 179,
                   "mae_cm": 7.3139953934900666,
+                  "median_absolute_error_cm": 2.2880585732428322,
                   "rmse_cm": 20.14455623198896,
                   "mape_percent": 37.97550249635166,
                   "within_10_percent": 0.49162011173184356,
@@ -430,6 +472,7 @@
                 "Thailand": {
                   "n": 99,
                   "mae_cm": 12.172350223261219,
+                  "median_absolute_error_cm": 4.1411239958982335,
                   "rmse_cm": 26.358030232931828,
                   "mape_percent": 25.735936170893595,
                   "within_10_percent": 0.5252525252525253,
@@ -441,6 +484,7 @@
                 "0": {
                   "n": 241,
                   "mae_cm": 9.194126049508824,
+                  "median_absolute_error_cm": 2.5295951201033944,
                   "rmse_cm": 23.323668130655914,
                   "mape_percent": 34.2968453973313,
                   "within_10_percent": 0.5186721991701245,
@@ -450,6 +494,7 @@
                 "1": {
                   "n": 52,
                   "mae_cm": 8.157749696939781,
+                  "median_absolute_error_cm": 4.248363175610629,
                   "rmse_cm": 15.232968309839071,
                   "mape_percent": 24.491862325516237,
                   "within_10_percent": 0.4423076923076923,
@@ -461,6 +506,7 @@
                 "bright": {
                   "n": 13,
                   "mae_cm": 3.4132003209555086,
+                  "median_absolute_error_cm": 2.4010337899499365,
                   "rmse_cm": 4.318197583166006,
                   "mape_percent": 12.610247692056037,
                   "within_10_percent": 0.5384615384615384,
@@ -470,6 +516,7 @@
                 "dim": {
                   "n": 25,
                   "mae_cm": 9.255295070380106,
+                  "median_absolute_error_cm": 4.161372666547452,
                   "rmse_cm": 18.17382803137461,
                   "mape_percent": 23.090840291587895,
                   "within_10_percent": 0.24,
@@ -479,6 +526,7 @@
                 "normal": {
                   "n": 255,
                   "mae_cm": 9.271503455845378,
+                  "median_absolute_error_cm": 2.744107649713488,
                   "rmse_cm": 22.980731545847078,
                   "mape_percent": 34.501617076067696,
                   "within_10_percent": 0.5294117647058824,
@@ -490,6 +538,7 @@
                 "0": {
                   "n": 250,
                   "mae_cm": 6.921467219963156,
+                  "median_absolute_error_cm": 2.532518906882725,
                   "rmse_cm": 17.482348504338876,
                   "mape_percent": 33.94613499718562,
                   "within_10_percent": 0.512,
@@ -499,6 +548,7 @@
                 "1": {
                   "n": 43,
                   "mae_cm": 21.153966446086198,
+                  "median_absolute_error_cm": 4.515236389077206,
                   "rmse_cm": 39.40267899885066,
                   "mape_percent": 24.47867052063448,
                   "within_10_percent": 0.46511627906976744,
@@ -510,6 +560,7 @@
                 "0": {
                   "n": 214,
                   "mae_cm": 9.556043282218521,
+                  "median_absolute_error_cm": 2.6623795098783454,
                   "rmse_cm": 23.23742848300185,
                   "mape_percent": 32.18911320131291,
                   "within_10_percent": 0.5280373831775701,
@@ -519,6 +570,7 @@
                 "1": {
                   "n": 57,
                   "mae_cm": 5.380269282565472,
+                  "median_absolute_error_cm": 2.4887480313125288,
                   "rmse_cm": 12.381677447574832,
                   "mape_percent": 13.918680131968388,
                   "within_10_percent": 0.543859649122807,
@@ -528,6 +580,7 @@
                 "2": {
                   "n": 18,
                   "mae_cm": 4.239075029113946,
+                  "median_absolute_error_cm": 3.274843596853895,
                   "rmse_cm": 5.87467620827344,
                   "mape_percent": 19.04738541993455,
                   "within_10_percent": 0.2222222222222222,
@@ -537,6 +590,7 @@
                 "3": {
                   "n": 4,
                   "mae_cm": 53.003850036862296,
+                  "median_absolute_error_cm": 48.19679585003717,
                   "rmse_cm": 67.55317226805404,
                   "mape_percent": 378.6071628804265,
                   "within_10_percent": 0.0,
@@ -548,6 +602,7 @@
                 "Bechtel Park": {
                   "n": 15,
                   "mae_cm": 8.381300975660857,
+                  "median_absolute_error_cm": 5.415648435680922,
                   "rmse_cm": 10.801518478310966,
                   "mape_percent": 12.909596927884966,
                   "within_10_percent": 0.5333333333333333,
@@ -557,6 +612,7 @@
                 "Chulalongkorn Centenary Park": {
                   "n": 16,
                   "mae_cm": 3.6787708902757323,
+                  "median_absolute_error_cm": 2.377573564380775,
                   "rmse_cm": 5.156454696312313,
                   "mape_percent": 7.1687730669129195,
                   "within_10_percent": 0.75,
@@ -566,6 +622,7 @@
                 "Lumphini Park": {
                   "n": 83,
                   "mae_cm": 13.809666721186133,
+                  "median_absolute_error_cm": 4.643120021320314,
                   "rmse_cm": 28.69750957199687,
                   "mape_percent": 29.315148335516376,
                   "within_10_percent": 0.4819277108433735,
@@ -575,6 +632,7 @@
                 "Qingcheng Mountain": {
                   "n": 179,
                   "mae_cm": 7.3139953934900666,
+                  "median_absolute_error_cm": 2.2880585732428322,
                   "rmse_cm": 20.14455623198896,
                   "mape_percent": 37.97550249635166,
                   "within_10_percent": 0.49162011173184356,
@@ -586,6 +644,7 @@
                 "0": {
                   "n": 281,
                   "mae_cm": 9.249710723087437,
+                  "median_absolute_error_cm": 2.7655913966432237,
                   "rmse_cm": 22.555216256646425,
                   "mape_percent": 33.34855240046123,
                   "within_10_percent": 0.5088967971530249,
@@ -595,6 +654,7 @@
                 "1": {
                   "n": 12,
                   "mae_cm": 3.4015540820771277,
+                  "median_absolute_error_cm": 2.601814351731618,
                   "rmse_cm": 4.21672115096098,
                   "mape_percent": 14.014446429506878,
                   "within_10_percent": 0.4166666666666667,
@@ -621,6 +681,7 @@
             "overall": {
               "n": 292,
               "mae_cm": 17.943215919344226,
+              "median_absolute_error_cm": 5.564030004095435,
               "rmse_cm": 43.83939147872118,
               "mape_percent": 68.2216853010867,
               "within_10_percent": 0.21575342465753425,
@@ -631,6 +692,7 @@
               "Bechtel Park": {
                 "n": 15,
                 "mae_cm": 24.034628364605688,
+                "median_absolute_error_cm": 22.219168488609483,
                 "rmse_cm": 26.74908096846624,
                 "mape_percent": 34.863391779286545,
                 "within_10_percent": 0.0,
@@ -640,6 +702,7 @@
               "Chulalongkorn Centenary Park": {
                 "n": 16,
                 "mae_cm": 24.552966101668844,
+                "median_absolute_error_cm": 20.299170004402804,
                 "rmse_cm": 31.141377306878304,
                 "mape_percent": 56.396262184410396,
                 "within_10_percent": 0.125,
@@ -649,6 +712,7 @@
               "Lumphini Park": {
                 "n": 83,
                 "mae_cm": 25.589264099628558,
+                "median_absolute_error_cm": 14.941825403430606,
                 "rmse_cm": 36.36436635185124,
                 "mape_percent": 54.11970583750286,
                 "within_10_percent": 0.07228915662650602,
@@ -658,6 +722,7 @@
               "Qingcheng Mountain": {
                 "n": 178,
                 "mae_cm": 13.270467669008749,
+                "median_absolute_error_cm": 4.170695295933265,
                 "rmse_cm": 48.87422500850289,
                 "mape_percent": 78.6713789424984,
                 "within_10_percent": 0.3089887640449438,
@@ -669,6 +734,7 @@
               "<10": {
                 "n": 27,
                 "mae_cm": 19.795074922691352,
+                "median_absolute_error_cm": 7.493628267979052,
                 "rmse_cm": 55.13562245944091,
                 "mape_percent": 238.9635490565619,
                 "within_10_percent": 0.0,
@@ -678,6 +744,7 @@
               "10-<20": {
                 "n": 55,
                 "mae_cm": 20.494773090143696,
+                "median_absolute_error_cm": 5.304867216077671,
                 "rmse_cm": 71.8227961142106,
                 "mape_percent": 126.37841700819249,
                 "within_10_percent": 0.03636363636363636,
@@ -687,6 +754,7 @@
               "20-<30": {
                 "n": 73,
                 "mae_cm": 8.294174636647245,
+                "median_absolute_error_cm": 3.5305067619754347,
                 "rmse_cm": 25.793897182921974,
                 "mape_percent": 33.73529638646339,
                 "within_10_percent": 0.3013698630136986,
@@ -696,6 +764,7 @@
               "30-<50": {
                 "n": 74,
                 "mae_cm": 5.724507295455361,
+                "median_absolute_error_cm": 3.386021131451212,
                 "rmse_cm": 8.33828752095751,
                 "mape_percent": 14.639315106013358,
                 "within_10_percent": 0.5,
@@ -705,6 +774,7 @@
               ">=50": {
                 "n": 63,
                 "mae_cm": 40.45478122601586,
+                "median_absolute_error_cm": 31.187652375893087,
                 "rmse_cm": 47.4228249392874,
                 "mape_percent": 47.173291966392725,
                 "within_10_percent": 0.031746031746031744,
@@ -717,6 +787,7 @@
                 "Canada": {
                   "n": 15,
                   "mae_cm": 24.034628364605688,
+                  "median_absolute_error_cm": 22.219168488609483,
                   "rmse_cm": 26.74908096846624,
                   "mape_percent": 34.863391779286545,
                   "within_10_percent": 0.0,
@@ -726,6 +797,7 @@
                 "China": {
                   "n": 178,
                   "mae_cm": 13.270467669008749,
+                  "median_absolute_error_cm": 4.170695295933265,
                   "rmse_cm": 48.87422500850289,
                   "mape_percent": 78.6713789424984,
                   "within_10_percent": 0.3089887640449438,
@@ -735,6 +807,7 @@
                 "Thailand": {
                   "n": 99,
                   "mae_cm": 25.42178159490779,
+                  "median_absolute_error_cm": 14.981759219222356,
                   "rmse_cm": 35.572239591131385,
                   "mape_percent": 54.48763413599298,
                   "within_10_percent": 0.08080808080808081,
@@ -746,6 +819,7 @@
                 "0": {
                   "n": 240,
                   "mae_cm": 18.06896773163484,
+                  "median_absolute_error_cm": 5.449703975336677,
                   "rmse_cm": 47.10156200362307,
                   "mape_percent": 70.81720972599574,
                   "within_10_percent": 0.23333333333333334,
@@ -755,6 +829,7 @@
                 "1": {
                   "n": 52,
                   "mae_cm": 17.362822939541402,
+                  "median_absolute_error_cm": 10.965869125303342,
                   "rmse_cm": 23.50892679964657,
                   "mape_percent": 56.242341801506534,
                   "within_10_percent": 0.1346153846153846,
@@ -766,6 +841,7 @@
                 "bright": {
                   "n": 13,
                   "mae_cm": 11.14492837142947,
+                  "median_absolute_error_cm": 3.9932291517743295,
                   "rmse_cm": 14.869978291362957,
                   "mape_percent": 72.81050819827269,
                   "within_10_percent": 0.15384615384615385,
@@ -775,6 +851,7 @@
                 "dim": {
                   "n": 25,
                   "mae_cm": 14.661961152367235,
+                  "median_absolute_error_cm": 7.000112621954116,
                   "rmse_cm": 22.326456872554335,
                   "mape_percent": 44.211696584579315,
                   "within_10_percent": 0.12,
@@ -784,6 +861,7 @@
                 "normal": {
                   "n": 254,
                   "mae_cm": 18.614117916577758,
+                  "median_absolute_error_cm": 5.526423878265518,
                   "rmse_cm": 46.35774351078213,
                   "mape_percent": 70.35001215246176,
                   "within_10_percent": 0.2283464566929134,
@@ -795,6 +873,7 @@
                 "0": {
                   "n": 249,
                   "mae_cm": 15.254354536047515,
+                  "median_absolute_error_cm": 5.524171478295401,
                   "rmse_cm": 43.01714338304575,
                   "mape_percent": 73.5310802185924,
                   "within_10_percent": 0.20080321285140562,
@@ -804,6 +883,7 @@
                 "1": {
                   "n": 43,
                   "mae_cm": 33.513599278434484,
+                  "median_absolute_error_cm": 12.195722433959837,
                   "rmse_cm": 48.32649473645284,
                   "mape_percent": 37.4765844997165,
                   "within_10_percent": 0.3023255813953488,
@@ -815,6 +895,7 @@
                 "0": {
                   "n": 213,
                   "mae_cm": 19.053481688234086,
+                  "median_absolute_error_cm": 5.799455902476415,
                   "rmse_cm": 44.95082635142742,
                   "mape_percent": 64.3612953611531,
                   "within_10_percent": 0.215962441314554,
@@ -824,6 +905,7 @@
                 "1": {
                   "n": 57,
                   "mae_cm": 10.137690444448987,
+                  "median_absolute_error_cm": 5.462971808265749,
                   "rmse_cm": 19.12299715801312,
                   "mape_percent": 29.28067479599896,
                   "within_10_percent": 0.21052631578947367,
@@ -833,6 +915,7 @@
                 "2": {
                   "n": 18,
                   "mae_cm": 7.269036265454409,
+                  "median_absolute_error_cm": 4.781218195690347,
                   "rmse_cm": 9.275502308140952,
                   "mape_percent": 52.56387151933076,
                   "within_10_percent": 0.2222222222222222,
@@ -842,6 +925,7 @@
                 "3": {
                   "n": 4,
                   "mae_cm": 118.08411018572062,
+                  "median_absolute_error_cm": 95.68728986569377,
                   "rmse_cm": 164.63351441300748,
                   "mape_percent": 899.157011317953,
                   "within_10_percent": 0.25,
@@ -853,6 +937,7 @@
                 "Bechtel Park": {
                   "n": 15,
                   "mae_cm": 24.034628364605688,
+                  "median_absolute_error_cm": 22.219168488609483,
                   "rmse_cm": 26.74908096846624,
                   "mape_percent": 34.863391779286545,
                   "within_10_percent": 0.0,
@@ -862,6 +947,7 @@
                 "Chulalongkorn Centenary Park": {
                   "n": 16,
                   "mae_cm": 24.552966101668844,
+                  "median_absolute_error_cm": 20.299170004402804,
                   "rmse_cm": 31.141377306878304,
                   "mape_percent": 56.396262184410396,
                   "within_10_percent": 0.125,
@@ -871,6 +957,7 @@
                 "Lumphini Park": {
                   "n": 83,
                   "mae_cm": 25.589264099628558,
+                  "median_absolute_error_cm": 14.941825403430606,
                   "rmse_cm": 36.36436635185124,
                   "mape_percent": 54.11970583750286,
                   "within_10_percent": 0.07228915662650602,
@@ -880,6 +967,7 @@
                 "Qingcheng Mountain": {
                   "n": 178,
                   "mae_cm": 13.270467669008749,
+                  "median_absolute_error_cm": 4.170695295933265,
                   "rmse_cm": 48.87422500850289,
                   "mape_percent": 78.6713789424984,
                   "within_10_percent": 0.3089887640449438,
@@ -891,6 +979,7 @@
                 "0": {
                   "n": 280,
                   "mae_cm": 18.33727716024373,
+                  "median_absolute_error_cm": 5.541371136091231,
                   "rmse_cm": 44.719683033917285,
                   "mape_percent": 69.72357870017248,
                   "within_10_percent": 0.21785714285714286,
@@ -900,6 +989,7 @@
                 "1": {
                   "n": 12,
                   "mae_cm": 8.7484536316892,
+                  "median_absolute_error_cm": 7.557350291707635,
                   "rmse_cm": 10.142819391268823,
                   "mape_percent": 33.17750598908508,
                   "within_10_percent": 0.16666666666666666,
@@ -916,6 +1006,7 @@
             "overall": {
               "n": 292,
               "mae_cm": 9.000378310123315,
+              "median_absolute_error_cm": 2.754849523178356,
               "rmse_cm": 22.163521581825485,
               "mape_percent": 31.388189984299398,
               "within_10_percent": 0.5,
@@ -926,6 +1017,7 @@
               "Bechtel Park": {
                 "n": 15,
                 "mae_cm": 7.953262948424801,
+                "median_absolute_error_cm": 4.931106784414773,
                 "rmse_cm": 10.046056601791449,
                 "mape_percent": 12.222721033001926,
                 "within_10_percent": 0.5333333333333333,
@@ -935,6 +1027,7 @@
               "Chulalongkorn Centenary Park": {
                 "n": 16,
                 "mae_cm": 3.3860385140087046,
+                "median_absolute_error_cm": 2.0788669234364114,
                 "rmse_cm": 4.628824636773001,
                 "mape_percent": 6.865801384964415,
                 "within_10_percent": 0.75,
@@ -944,6 +1037,7 @@
               "Lumphini Park": {
                 "n": 83,
                 "mae_cm": 13.865253809213817,
+                "median_absolute_error_cm": 4.615088803400724,
                 "rmse_cm": 28.826510053953072,
                 "mape_percent": 28.410050996409943,
                 "within_10_percent": 0.4578313253012048,
@@ -953,6 +1047,7 @@
               "Qingcheng Mountain": {
                 "n": 178,
                 "mae_cm": 7.324824943487358,
+                "median_absolute_error_cm": 2.2631495031362725,
                 "rmse_cm": 20.19702816124922,
                 "mape_percent": 36.596200028421,
                 "within_10_percent": 0.4943820224719101,
@@ -964,6 +1059,7 @@
               "<10": {
                 "n": 27,
                 "mae_cm": 8.510355496448081,
+                "median_absolute_error_cm": 1.6176443691511952,
                 "rmse_cm": 24.717887613375186,
                 "mape_percent": 97.71106020159384,
                 "within_10_percent": 0.25925925925925924,
@@ -973,6 +1069,7 @@
               "10-<20": {
                 "n": 55,
                 "mae_cm": 7.442955251885588,
+                "median_absolute_error_cm": 2.3051936663502453,
                 "rmse_cm": 20.59706600766707,
                 "mape_percent": 47.10310119096528,
                 "within_10_percent": 0.38181818181818183,
@@ -982,6 +1079,7 @@
               "20-<30": {
                 "n": 73,
                 "mae_cm": 5.988498630328732,
+                "median_absolute_error_cm": 2.1217051456122533,
                 "rmse_cm": 17.428116291148072,
                 "mape_percent": 24.38873207386666,
                 "within_10_percent": 0.547945205479452,
@@ -991,6 +1089,7 @@
               "30-<50": {
                 "n": 74,
                 "mae_cm": 4.242336130798887,
+                "median_absolute_error_cm": 2.633819734734482,
                 "rmse_cm": 7.150811793296625,
                 "mape_percent": 11.309375633220878,
                 "within_10_percent": 0.6351351351351351,
@@ -1000,6 +1099,7 @@
               ">=50": {
                 "n": 63,
                 "mae_cm": 19.64881040642996,
+                "median_absolute_error_cm": 6.953175307483789,
                 "rmse_cm": 35.10763394432875,
                 "mape_percent": 20.939857876487125,
                 "within_10_percent": 0.49206349206349204,
@@ -1012,6 +1112,7 @@
                 "Canada": {
                   "n": 15,
                   "mae_cm": 7.953262948424801,
+                  "median_absolute_error_cm": 4.931106784414773,
                   "rmse_cm": 10.046056601791449,
                   "mape_percent": 12.222721033001926,
                   "within_10_percent": 0.5333333333333333,
@@ -1021,6 +1122,7 @@
                 "China": {
                   "n": 178,
                   "mae_cm": 7.324824943487358,
+                  "median_absolute_error_cm": 2.2631495031362725,
                   "rmse_cm": 20.19702816124922,
                   "mape_percent": 36.596200028421,
                   "within_10_percent": 0.4943820224719101,
@@ -1030,6 +1132,7 @@
                 "Thailand": {
                   "n": 99,
                   "mae_cm": 12.171643256453397,
+                  "median_absolute_error_cm": 4.1600028192708365,
                   "rmse_cm": 26.460020132766136,
                   "mape_percent": 24.92815206930764,
                   "within_10_percent": 0.5050505050505051,
@@ -1041,6 +1144,7 @@
                 "0": {
                   "n": 240,
                   "mae_cm": 9.218211954422623,
+                  "median_absolute_error_cm": 2.5091715757079616,
                   "rmse_cm": 23.380519776616488,
                   "mape_percent": 33.25883109047312,
                   "within_10_percent": 0.5166666666666667,
@@ -1050,6 +1154,7 @@
                 "1": {
                   "n": 52,
                   "mae_cm": 7.994992259511123,
+                  "median_absolute_error_cm": 3.838418584136764,
                   "rmse_cm": 15.342903618490931,
                   "mape_percent": 22.754461801959106,
                   "within_10_percent": 0.4230769230769231,
@@ -1061,6 +1166,7 @@
                 "bright": {
                   "n": 13,
                   "mae_cm": 3.4039648696421647,
+                  "median_absolute_error_cm": 2.4010337899499365,
                   "rmse_cm": 4.291185909856881,
                   "mape_percent": 12.311777943192473,
                   "within_10_percent": 0.6153846153846154,
@@ -1070,6 +1176,7 @@
                 "dim": {
                   "n": 25,
                   "mae_cm": 9.038013698309816,
+                  "median_absolute_error_cm": 4.066560253985031,
                   "rmse_cm": 17.99903583036355,
                   "mape_percent": 22.75417110394119,
                   "within_10_percent": 0.28,
@@ -1079,6 +1186,7 @@
                 "normal": {
                   "n": 254,
                   "mae_cm": 9.283104648791003,
+                  "median_absolute_error_cm": 2.7386013561477354,
                   "rmse_cm": 23.062583059698298,
                   "mape_percent": 33.214346789588156,
                   "within_10_percent": 0.515748031496063,
@@ -1090,6 +1198,7 @@
                 "0": {
                   "n": 249,
                   "mae_cm": 6.895901382996708,
+                  "median_absolute_error_cm": 2.536645427321197,
                   "rmse_cm": 17.449169880211237,
                   "mape_percent": 32.596405880264875,
                   "within_10_percent": 0.5100401606425703,
@@ -1099,6 +1208,7 @@
                 "1": {
                   "n": 43,
                   "mae_cm": 21.186767957902962,
+                  "median_absolute_error_cm": 4.515167107977906,
                   "rmse_cm": 39.65632132769132,
                   "mape_percent": 24.391777005336497,
                   "within_10_percent": 0.4418604651162791,
@@ -1110,6 +1220,7 @@
                 "0": {
                   "n": 213,
                   "mae_cm": 9.492320799060789,
+                  "median_absolute_error_cm": 2.7187114720900354,
                   "rmse_cm": 23.30283764274927,
                   "mape_percent": 30.37312000099606,
                   "within_10_percent": 0.5211267605633803,
@@ -1119,6 +1230,7 @@
                 "1": {
                   "n": 57,
                   "mae_cm": 5.361075226526419,
+                  "median_absolute_error_cm": 2.4887480313125288,
                   "rmse_cm": 12.381649857186213,
                   "mape_percent": 13.807110366954092,
                   "within_10_percent": 0.543859649122807,
@@ -1128,6 +1240,7 @@
                 "2": {
                   "n": 18,
                   "mae_cm": 4.924969349811377,
+                  "median_absolute_error_cm": 3.683414021770763,
                   "rmse_cm": 6.586483660230925,
                   "mape_percent": 21.913498486954065,
                   "within_10_percent": 0.2222222222222222,
@@ -1137,6 +1250,7 @@
                 "3": {
                   "n": 4,
                   "mae_cm": 53.003850036862296,
+                  "median_absolute_error_cm": 48.19679585003717,
                   "rmse_cm": 67.55317226805404,
                   "mape_percent": 378.6071628804265,
                   "within_10_percent": 0.0,
@@ -1148,6 +1262,7 @@
                 "Bechtel Park": {
                   "n": 15,
                   "mae_cm": 7.953262948424801,
+                  "median_absolute_error_cm": 4.931106784414773,
                   "rmse_cm": 10.046056601791449,
                   "mape_percent": 12.222721033001926,
                   "within_10_percent": 0.5333333333333333,
@@ -1157,6 +1272,7 @@
                 "Chulalongkorn Centenary Park": {
                   "n": 16,
                   "mae_cm": 3.3860385140087046,
+                  "median_absolute_error_cm": 2.0788669234364114,
                   "rmse_cm": 4.628824636773001,
                   "mape_percent": 6.865801384964415,
                   "within_10_percent": 0.75,
@@ -1166,6 +1282,7 @@
                 "Lumphini Park": {
                   "n": 83,
                   "mae_cm": 13.865253809213817,
+                  "median_absolute_error_cm": 4.615088803400724,
                   "rmse_cm": 28.826510053953072,
                   "mape_percent": 28.410050996409943,
                   "within_10_percent": 0.4578313253012048,
@@ -1175,6 +1292,7 @@
                 "Qingcheng Mountain": {
                   "n": 178,
                   "mae_cm": 7.324824943487358,
+                  "median_absolute_error_cm": 2.2631495031362725,
                   "rmse_cm": 20.19702816124922,
                   "mape_percent": 36.596200028421,
                   "within_10_percent": 0.4943820224719101,
@@ -1186,6 +1304,7 @@
                 "0": {
                   "n": 280,
                   "mae_cm": 9.236699786801013,
+                  "median_absolute_error_cm": 2.754849523178356,
                   "rmse_cm": 22.615888792299682,
                   "mape_percent": 32.12392930606497,
                   "within_10_percent": 0.5035714285714286,
@@ -1195,6 +1314,7 @@
                 "1": {
                   "n": 12,
                   "mae_cm": 3.486210520977012,
+                  "median_absolute_error_cm": 2.8109232052978923,
                   "rmse_cm": 4.308653296586674,
                   "mape_percent": 14.220939143102555,
                   "within_10_percent": 0.4166666666666667,
