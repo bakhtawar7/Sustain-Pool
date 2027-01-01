@@ -33,6 +33,15 @@ from src.inference import (
 
 CONFIG = load_config()
 DEPTH_CUTOFF = CONFIG["depth"]["low_confidence_below"]
+APP_THEME = gr.themes.Soft(
+    primary_hue="green",
+    secondary_hue="lime",
+    neutral_hue="slate",
+)
+APP_CSS = """
+.gradio-container { max-width: 1160px !important; }
+footer { visibility: hidden; }
+"""
 
 
 def _training_example_ids() -> list[int]:
@@ -425,18 +434,8 @@ def select_training_example(evt: gr.SelectData):
 
 def build_demo():
     examples = _training_gallery()
-    css = """
-    .gradio-container { max-width: 1160px !important; }
-    footer { visibility: hidden; }
-    """
     with gr.Blocks(
         analytics_enabled=False,
-        theme=gr.themes.Soft(
-            primary_hue="green",
-            secondary_hue="lime",
-            neutral_hue="slate",
-        ),
-        css=css,
         title="Tree DBH Estimator",
     ) as app:
         gr.Markdown(
@@ -586,4 +585,4 @@ demo = build_demo()
 
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(theme=APP_THEME, css=APP_CSS)
