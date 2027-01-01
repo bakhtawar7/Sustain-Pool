@@ -2,65 +2,59 @@
 
 from __future__ import annotations
 
-import csv
-import hashlib
-import json
 import sys
-import threading
 import time
-from collections import OrderedDict
 from pathlib import Path
 
 import gradio as gr
 import numpy as np
-import torch
-import yaml
 from PIL import Image, ImageDraw
-from segment_anything import SamPredictor, sam_model_registry
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.data.depth import load_depth_file
 from src.data.greenlens import (
     load_config,
     resolve_path,
-    resolve_project_path,
     sample_paths,
 )
 from src.data.make_masks_v3 import _depth_overlay
-from src.data.mask_inference import select_sam_mask
-from src.data.mask_qc import load_mask_qc_config
-from src.models.model_a_v3 import extract_v3_features, predict_ratio_median
+from src.inference import (
+    compute_features,
+    get_mask,
+    load_error_ranges,
+    load_final_model_config,
+    load_sample,
+    predict,
+    qc_check,
+)
 
 
 CONFIG = load_config()
-QC_THRESHOLDS = load_mask_qc_config()
 DEPTH_CUTOFF = CONFIG["depth"]["low_confidence_below"]
-_SAM_LOCK = threading.RLock()
-_SAM_MODEL = None
-_PREDICTOR_CACHE: OrderedDict[str, SamPredictor] = OrderedDict()
-_PREDICTOR_CACHE_SIZE = 8
 
 
 def _training_example_ids() -> list[int]:
-    split_path = resolve_path(CONFIG, "split_file")
-    with split_path.open(newline="", encoding="utf-8") as stream:
-        ids = [
-            int(row["sample_id"])
-            for row in csv.DictReader(stream)
-            if row["split"] == "train"
-        ]
+    masks_dir = resolve_path(CONFIG, "processed_dir") / "masks_v3"
+    if not masks_dir.is_dir():
+        raise FileNotFoundError(
+            f"Training-only Model A v3 masks are missing: {masks_dir}"
+        )
+    ids = []
+    for path in masks_dir.iterdir():
+        if path.is_file() and path.suffix.lower() == ".png" and path.stem.isdecimal():
+            ids.append(int(path.stem))
     expected = (
         CONFIG["dataset"]["expected_samples"]
         - CONFIG["split"]["expected_holdout_samples"]
     )
     if len(ids) != expected or len(set(ids)) != expected:
         raise ValueError(
-            f"Expected {expected} training examples in {split_path}; found {len(ids)}."
+            f"Expected {expected} training-only v3 masks in {masks_dir}; "
+            f"found {len(ids)}."
         )
-    return ids
+    return sorted(ids)
 
 
 def _training_gallery() -> list[tuple[str, str]]:
@@ -79,126 +73,56 @@ def _training_gallery() -> list[tuple[str, str]]:
     return examples
 
 
-def _load_model_settings() -> tuple[float, float, float]:
-    inference_path = resolve_project_path(
-        "experiments/day2_mask_v3/model_a_v3_inference.json"
-    )
-    ranges_path = resolve_project_path("configs/error_ranges.yaml")
-    if not inference_path.is_file() or not ranges_path.is_file():
-        raise FileNotFoundError(
-            "Model A v3 inference settings are not ready. Finish masks_v3, then run "
-            "`python -m src.models.model_a_v3` from the project root."
+def _load_demo_settings() -> dict:
+    error_ranges = load_error_ranges()
+    relative_errors = error_ranges.get("relative_absolute_error", {})
+    if "p50" not in relative_errors or "p80" not in relative_errors:
+        raise ValueError(
+            "configs/error_ranges.yaml must define relative_absolute_error.p50 and p80."
         )
-    with inference_path.open(encoding="utf-8") as stream:
-        model_settings = json.load(stream)
-    with ranges_path.open(encoding="utf-8") as stream:
-        ranges = yaml.safe_load(stream)
-    expected_training_count = (
-        CONFIG["dataset"]["expected_samples"]
-        - CONFIG["split"]["expected_holdout_samples"]
-    )
-    if (
-        not isinstance(model_settings, dict)
-        or not isinstance(ranges, dict)
-        or model_settings.get("training_samples") != expected_training_count
-        or model_settings.get("mask_version") != "masks_v3"
-        or model_settings.get("reference_image_width_px")
-        != CONFIG["dataset"]["expected_image_width"]
-        or ranges.get("mask_version") != "masks_v3"
-        or ranges.get("model") != "Model A v3 ratio median"
-        or ranges.get("evaluation") != "leave_one_site_out_cross_validation"
-        or not ranges.get("training_sites_only")
-    ):
-        raise ValueError("Demo settings are not verified training-only v3 results.")
-    relative_errors = ranges["relative_absolute_error"]
-    ratio = float(model_settings["ratio_median"])
     p50 = float(relative_errors["p50"])
     p80 = float(relative_errors["p80"])
-    if (
-        not np.isfinite([ratio, p50, p80]).all()
-        or ratio <= 0
-        or p50 < 0
-        or p80 < p50
-    ):
-        raise ValueError("Model A v3 settings contain invalid numeric values.")
-    return ratio, p50, p80
+    if not np.isfinite([p50, p80]).all() or p50 < 0 or p80 < p50:
+        raise ValueError("Cross-validation error percentiles are invalid.")
 
-
-def _normalize_rgb(image: np.ndarray | None) -> np.ndarray:
-    if image is None:
-        raise ValueError("Upload a photo or choose a training example first.")
-    rgb = np.asarray(image)
-    if rgb.ndim != 3 or rgb.shape[2] != 3:
-        raise ValueError("The photo must be an RGB image.")
-    if rgb.shape[0] == 0 or rgb.shape[1] == 0:
-        raise ValueError("The uploaded photo has no pixels.")
-    if rgb.dtype != np.uint8:
-        rgb = np.clip(rgb, 0, 255).astype(np.uint8)
-    depth_width = CONFIG["dataset"]["depth_width"]
-    depth_height = CONFIG["dataset"]["depth_height"]
-    actual_ratio = rgb.shape[1] / rgb.shape[0]
-    expected_ratio = depth_width / depth_height
-    if abs(actual_ratio - expected_ratio) / expected_ratio > 0.01:
-        raise ValueError(
-            "The photo aspect ratio must match the depth grid (4:3). "
-            "Use a 4:3 photo; the demo does not crop or stretch images."
-        )
-    return np.ascontiguousarray(rgb)
-
-
-def _get_predictor_locked(rgb: np.ndarray) -> tuple[SamPredictor, bool]:
-    global _SAM_MODEL
-    digest = hashlib.sha256()
-    digest.update(str(rgb.shape).encode("ascii"))
-    digest.update(rgb.tobytes())
-    image_key = digest.hexdigest()
-    cached = _PREDICTOR_CACHE.get(image_key)
-    if cached is not None:
-        _PREDICTOR_CACHE.move_to_end(image_key)
-        return cached, True
-
-    if _SAM_MODEL is None:
-        checkpoint = resolve_project_path(CONFIG["masks"]["checkpoint"])
-        expected_size = CONFIG["masks"]["checkpoint_size_bytes"]
-        if not checkpoint.is_file() or checkpoint.stat().st_size != expected_size:
-            raise FileNotFoundError(
-                f"SAM checkpoint is missing or incomplete: {checkpoint}"
+    final_model_path = PROJECT_ROOT / "configs" / "final_model.yaml"
+    if final_model_path.is_file():
+        model_config = load_final_model_config(final_model_path)
+        selected_model = model_config.get("selected_model")
+        if not isinstance(selected_model, str) or not selected_model:
+            raise ValueError(
+                "configs/final_model.yaml must define selected_model."
             )
-        _SAM_MODEL = sam_model_registry["vit_b"](checkpoint=str(checkpoint))
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        _SAM_MODEL.to(device=device)
-        _SAM_MODEL.eval()
+        if error_ranges.get("model") != selected_model:
+            raise ValueError(
+                "configs/error_ranges.yaml must contain cross-validation ranges "
+                "for the selected final model."
+            )
+        return {
+            "model_name": selected_model,
+            "placeholder": False,
+            "model_config": model_config,
+            "p50": p50,
+            "p80": p80,
+        }
 
-    predictor = SamPredictor(_SAM_MODEL)
-    predictor.set_image(rgb)
-    _PREDICTOR_CACHE[image_key] = predictor
-    while len(_PREDICTOR_CACHE) > _PREDICTOR_CACHE_SIZE:
-        _PREDICTOR_CACHE.popitem(last=False)
-    return predictor, False
-
-
-def _run_sam(
-    rgb: np.ndarray,
-    depth: np.ndarray,
-    confidence: np.ndarray,
-    click_xy: tuple[float, float] | None = None,
-) -> tuple[dict, float, float, bool]:
-    with _SAM_LOCK:
-        embedding_started = time.perf_counter()
-        predictor, image_was_cached = _get_predictor_locked(rgb)
-        embedding_seconds = time.perf_counter() - embedding_started
-        mask_started = time.perf_counter()
-        selected = select_sam_mask(
-            predictor,
-            rgb,
-            depth,
-            confidence,
-            DEPTH_CUTOFF,
-            QC_THRESHOLDS,
-            click_xy=click_xy,
+    if (
+        error_ranges.get("model") != "Model A v3 ratio median"
+        or error_ranges.get("mask_version") != "masks_v3"
+        or error_ranges.get("evaluation")
+        != "leave_one_site_out_cross_validation"
+        or not error_ranges.get("training_sites_only")
+    ):
+        raise ValueError(
+            "Without configs/final_model.yaml, the demo requires the verified "
+            "training-only Model A v3 placeholder error ranges."
         )
-        mask_seconds = time.perf_counter() - mask_started
-    return selected, embedding_seconds, mask_seconds, image_was_cached
+    return {
+        "model_name": "Model A v3 placeholder",
+        "placeholder": True,
+        "p50": p50,
+        "p80": p80,
+    }
 
 
 def _reliability(failed_rules: list[str]) -> tuple[str, str]:
@@ -271,15 +195,21 @@ def _texts(
     failed_rules: list[str],
     mode: str,
     timings: dict[str, float],
+    placeholder: bool = False,
 ) -> tuple[str, str, str]:
     if prediction is None:
         estimate = "### Estimate unavailable\nThe mask has no usable width or confident depth."
     else:
+        title = "PLACEHOLDER estimate" if placeholder else "Estimated DBH"
         estimate = (
-            f"### {prediction:.1f} cm\n"
+            f"### {title}: {prediction:.1f} cm\n"
             f"Typical cross-validation error: 50th-percentile relative error "
             f"±{p50:.1%}; 80th-percentile relative error ±{p80:.1%}."
         )
+        if placeholder:
+            estimate += (
+                "\n\n**Placeholder only:** Model A v3 is not the final selected model."
+            )
     reliability, _ = _reliability(failed_rules)
     if mode == "assisted":
         reliability = "Assisted mask (not the automatic pipeline). " + reliability
@@ -299,50 +229,52 @@ def _process(
     depth_maps: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> tuple:
     started = time.perf_counter()
-    rgb = _normalize_rgb(image)
-    ds = CONFIG["dataset"]
     if depth_maps is None:
         if not depth_file:
             raise ValueError(
                 "Upload the matching depth text file or choose an example."
             )
-        depth, confidence = load_depth_file(
-            depth_file,
-            width=ds["depth_width"],
-            height=ds["depth_height"],
-        )
+        sample = load_sample(image, depth_file, CONFIG)
     else:
-        depth, confidence = depth_maps
-        if (
-            depth.shape != (ds["depth_height"], ds["depth_width"])
-            or confidence.shape != depth.shape
-        ):
-            raise ValueError("Cached depth and confidence maps have invalid dimensions.")
+        sample = load_sample(image, depth_maps, CONFIG)
+    rgb = sample["image"]
+    depth = sample["depth"]
+    confidence = sample["confidence"]
     input_seconds = time.perf_counter() - started
+    settings = current_info["settings"] if current_info else _load_demo_settings()
 
-    if current_info is None:
-        ratio, p50, p80 = _load_model_settings()
-    else:
-        ratio = current_info["ratio"]
-        p50 = current_info["p50"]
-        p80 = current_info["p80"]
-
-    selected, embedding_seconds, mask_seconds, cached = _run_sam(
-        rgb, depth, confidence, click_xy=click_xy
+    selected = get_mask(
+        rgb,
+        depth,
+        confidence,
+        click_xy=click_xy,
+        config=CONFIG,
     )
     feature_started = time.perf_counter()
-    features = extract_v3_features(
+    features = (
+        compute_features(selected["mask"], depth, confidence, CONFIG)
+        if selected["mask"].any()
+        else None
+    )
+    qc_started = time.perf_counter()
+    quality = qc_check(
         selected["mask"],
         depth,
         confidence,
-        DEPTH_CUTOFF,
-        reference_width=ds["expected_image_width"],
+        config=CONFIG,
     )
-    feature_seconds = time.perf_counter() - feature_started
+    qc_seconds = time.perf_counter() - qc_started
 
     estimate_started = time.perf_counter()
     prediction = (
-        predict_ratio_median(features, ratio) if features is not None else None
+        predict(
+            settings["model_name"],
+            features,
+            allow_placeholder=settings["placeholder"],
+            model_config=settings.get("model_config"),
+        )["prediction_cm"]
+        if features is not None
+        else None
     )
     estimate_seconds = time.perf_counter() - estimate_started
     render_started = time.perf_counter()
@@ -353,27 +285,34 @@ def _process(
 
     timings = {
         "depth parse": input_seconds,
-        "SAM embedding": embedding_seconds,
-        "SAM mask + cleanup/QC": mask_seconds,
+        "SAM embedding": selected["embedding_seconds"],
+        "SAM mask + cleanup/QC": selected["mask_seconds"],
         "feature extraction": feature_seconds,
+        "label-free QC": qc_seconds,
         "estimate": estimate_seconds,
         "render": render_seconds,
         "total": time.perf_counter() - started,
     }
     mode = "assisted" if click_xy is not None else "automatic"
     estimate_text, qc_text, footer = _texts(
-        prediction, p50, p80, selected["failed"], mode, timings
+        prediction,
+        settings["p50"],
+        settings["p80"],
+        quality["failed"],
+        mode,
+        timings,
+        placeholder=settings["placeholder"],
     )
     info = {
-        "ratio": ratio,
-        "p50": p50,
-        "p80": p80,
+        "settings": settings,
+        "p50": settings["p50"],
+        "p80": settings["p80"],
         "features": features,
         "prediction": prediction,
-        "failed_rules": selected["failed"],
+        "failed_rules": quality["failed"],
         "mode": mode,
     }
-    if cached:
+    if selected["embedding_cached"]:
         footer += " · SAM image embedding reused"
     return (
         photo,
@@ -453,6 +392,7 @@ def reset_automatic(rgb, depth, confidence, opacity, auto_mask, auto_info):
         auto_info["failed_rules"],
         "automatic",
         {"render": 0.0},
+        placeholder=auto_info["settings"]["placeholder"],
     )
     return (
         photo, mask_view, depth_view, estimate, qc, footer,
@@ -506,9 +446,15 @@ def build_demo():
             "the trunk in the photo to try an assisted mask.\n\n"
             "QC light: green = all checks pass; amber = one check fails; "
             "red = multiple checks fail.\n\n"
-            "> Estimates are approximate. Typical error range comes from "
+            "> Estimates are approximate. The typical error range comes from "
             "cross-validation and is not a guarantee."
         )
+        if _load_demo_settings()["placeholder"]:
+            gr.Markdown(
+                "**PLACEHOLDER SETTINGS:** the current Model A v3 ratio and "
+                "cross-validation range are for demonstration only; no final "
+                "model has been selected or frozen."
+            )
         with gr.Row():
             with gr.Column(scale=1):
                 image_input = gr.Image(
