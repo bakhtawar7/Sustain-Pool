@@ -51,3 +51,13 @@ mask_qc:
     area_fraction: {min: 0.028667, max: 0.395344}
     depth_cv: {max: 0.14273}
     components: {max: 1}
+inference_module: src/inference.py
+inference_code_commit: 7f7403c3ccffed2294f5c7343dbab95aca069284
+runner: scripts/run_final_test.py
+evaluator: scripts/evaluate_final_test.py
+documentation_date: "2027-01-02"
+sam_checkpoint_sha256: ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912
+fitted_ratio_constant: 0.32293178027911584
+equivalence_check:
+  date: "2027-01-02"
+  result: "masks pixel-identical (IoU 1.0) on 20 training samples; QC flags, width, depth and product identical; predictions equal full-fit ratio x product within 1e-8 cm"
