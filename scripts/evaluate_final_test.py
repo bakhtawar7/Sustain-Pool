@@ -182,6 +182,26 @@ def evaluate_predictions(
                 ),
             },
         }
+    sample_details = []
+    for row in sorted(prediction_records, key=lambda item: item["Index"]):
+        label = labels_by_id[row["Index"]]
+        truth = float(label["dbh"])
+        prediction = float(row["predicted_dbh_cm"])
+        sample_details.append(
+            {
+                "Index": row["Index"],
+                "site": str(label["site"]),
+                "true_dbh_cm": truth,
+                "predicted_dbh_cm": prediction,
+                "absolute_error_cm": abs(prediction - truth),
+                "absolute_relative_error": abs(prediction - truth) / abs(truth),
+                "mask_width_px": row.get("mask_width_px"),
+                "median_depth": row.get("median_depth"),
+                "occlusion_level": label["conditions"].get("Occlusion_level"),
+                "qc_flags": row["qc_flags"],
+                "qc_reasons": row.get("qc_reasons", []),
+            }
+        )
     return {
         "prediction_count": len(prediction_records),
         "training_samples_for_baseline": len(training_dbh),
@@ -189,6 +209,7 @@ def evaluate_predictions(
         "error_range_label": error_ranges.get("label"),
         "relative_error_ranges": {"p50": p50, "p80": p80},
         "scenarios": results,
+        "sample_details": sample_details,
     }
 
 

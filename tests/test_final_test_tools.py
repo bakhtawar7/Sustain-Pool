@@ -163,6 +163,11 @@ class FinalTestEvaluatorTests(unittest.TestCase):
             included["model"]["relative_error_range_shares"]["within_p50"], 1.0
         )
         self.assertFalse(included["sample_345_included"])
+        details = result["sample_details"]
+        self.assertEqual([row["Index"] for row in details], [1, 2, 3])
+        self.assertEqual(details[0]["absolute_error_cm"], 1.0)
+        self.assertEqual(details[0]["occlusion_level"], None)
+        self.assertFalse(details[0]["qc_flags"]["unreliable"])
 
 
 if __name__ == "__main__":
