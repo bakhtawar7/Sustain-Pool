@@ -1,10 +1,10 @@
-1. **Project goal:** TODO — one-sentence description of the DBH estimate.
-2. **Data:** GreenLens, 378 samples from five sites; TODO — add the dataset citation.
-3. **Split:** grouped by Site; Lu Xi River Ecological Region is held out for the single final test run.
-4. **Leakage control:** no tree ID is supplied; TODO — summarize the remaining limitation.
-5. **Baseline:** training-site CV mean baseline MAE 30.411 cm including sample 345 (TODO: final candidate comparison).
-6. **Selected model:** TODO — fill only after the modeling gate and selection rule.
-7. **Cross-validation:** TODO — report verified final metrics, per-site and by DBH band.
-8. **Held-out test:** TODO — fill only after the authorized single test run.
-9. **Reliability and deployment:** TODO — summarize QC, mask quality, and measured CPU performance.
-10. **Next steps:** TODO — state limitations and any follow-up work.
+1. **Goal:** Estimate tree DBH in centimetres from an RGB photo and its depth map.
+2. **Data:** 378 GreenLens samples from five sites ([Zenodo record 10776713](https://zenodo.org/records/10776713)); RGB images, depth data, DBH, and condition labels.
+3. **Split:** Grouped by site; 293 training-site samples support grouped CV, and all 85 Lu Xi samples were reserved for the single final test.
+4. **Leakage:** No tree ID is supplied; grouping by site limits site leakage, but repeated trees across sites cannot be ruled out.
+5. **Baseline:** Training-fold mean DBH baseline CV MAE was 30.411 cm, including sample 345.
+6. **Selected candidate:** Model A v3 ratio median, chosen by the fixed CV-MAE rule; CV MAE 6.068 cm including sample 345 (5.989 cm without it).
+7. **CV:** Model A v3 OOF MAE/RMSE/median AE were 6.068/11.197/2.991 cm; MAPE 32.863%, within 10% 48.464%, bias +2.267 cm, error SD 10.965 cm.
+8. **Held-out test:** MAE/RMSE/median AE 4.253/8.140/2.189 cm; MAPE 26.161%, within 10% 44.706%, bias +2.717 cm, error SD 7.674 cm. Training-mean baseline MAE was 17.678 cm.
+9. **Reliability/deployment:** 74 test samples were QC-reliable and 11 unreliable. On CPU (4 threads), SAM mask median/p95 was 16.70/20.28 s over 10 training images; feature and ratio stages used 50 training images. Phone and ARCore capture latency were not measured.
+10. **Limitations/next:** Five sites, scarce large trees, no supplied tree ID or camera intrinsics, and imperfect masks; pursue broader independent-site validation and on-device timing when authorized.

@@ -1,7 +1,8 @@
-"""Measure CPU inference stages on 50 training-site images; do not run early."""
+"""Measure SAM, feature, and ratio stages on training-site images."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import sys
@@ -10,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -46,11 +48,9 @@ def _training_image_ids(config: dict) -> list[int]:
     return ids
 
 
-def _run_one(
+def _run_mask_stage(
     sample_id: int,
     config: dict,
-    model_name: str,
-    model_config: dict,
 ) -> dict[str, float]:
     image_path, depth_path = sample_paths(config, sample_id)
     if not image_path.is_file() or not depth_path.is_file():
@@ -69,15 +69,40 @@ def _run_one(
         config=config,
         device="cpu",
     )
-    mask_seconds = selected["embedding_seconds"] + selected["mask_seconds"]
+    return {
+        "mask_step": selected["embedding_seconds"] + selected["mask_seconds"]
+    }
+
+
+def _run_other_stages(
+    sample_id: int,
+    config: dict,
+    model_name: str,
+    model_config: dict,
+) -> dict[str, float]:
+    image_path, depth_path = sample_paths(config, sample_id)
+    if not image_path.is_file() or not depth_path.is_file():
+        raise FileNotFoundError(
+            f"Training sample {sample_id} is missing its image or depth file."
+        )
 
     started = time.perf_counter()
+    sample = load_sample(image_path, depth_path, config)
+    depth_load_seconds = time.perf_counter() - started
+    mask_path = resolve_path(config, "processed_dir") / "masks_v3" / f"{sample_id}.png"
+    with Image.open(mask_path) as source:
+        image_mask = np.asarray(source.convert("L")) > 0
+    if image_mask.shape != sample["image"].shape[:2]:
+        raise ValueError(f"Training mask has unexpected dimensions: {mask_path}")
+    started = time.perf_counter()
     features = compute_features(
-        selected["mask"],
+        image_mask,
         sample["depth"],
         sample["confidence"],
         config,
     )
+    if features is None:
+        raise ValueError(f"Training mask has unusable depth for sample {sample_id}.")
     feature_seconds = time.perf_counter() - started
 
     started = time.perf_counter()
@@ -85,7 +110,6 @@ def _run_one(
     model_seconds = time.perf_counter() - started
     return {
         "depth_load": depth_load_seconds,
-        "mask_step": mask_seconds,
         "feature_step": feature_seconds,
         "model_step": model_seconds,
     }
@@ -105,7 +129,20 @@ def _summarize(samples: list[dict[str, float]]) -> dict:
     return stages
 
 
-def run() -> dict:
+def run(
+    mask_sample_count: int = 10,
+    other_stage_sample_count: int = 50,
+    warmup_runs: int = 1,
+    torch_threads: int = 4,
+) -> dict:
+    if min(mask_sample_count, other_stage_sample_count, warmup_runs) < 0:
+        raise ValueError("Sample counts and warm-up count cannot be negative.")
+    if mask_sample_count == 0 or other_stage_sample_count == 0:
+        raise ValueError("Mask and other-stage sample counts must be positive.")
+    if torch_threads <= 0:
+        raise ValueError("PyTorch thread count must be positive.")
+    torch.set_num_threads(torch_threads)
+
     config = load_config()
     final_model = load_final_model_config()
     model_name = final_model.get("selected_model")
@@ -117,18 +154,26 @@ def run() -> dict:
         )
 
     training_ids = _training_image_ids(config)
-    if len(training_ids) < 55:
-        raise ValueError("At least 55 training images are needed for warm-up and timing.")
+    total_ids = warmup_runs + mask_sample_count + other_stage_sample_count
+    if len(training_ids) < total_ids:
+        raise ValueError(
+            f"Need {total_ids} distinct training images; found {len(training_ids)}."
+        )
     rng = np.random.default_rng(config["split"]["seed"])
-    chosen = rng.choice(training_ids, size=55, replace=False).tolist()
-    warmup_ids, measured_ids = chosen[:5], chosen[5:]
+    chosen = rng.choice(training_ids, size=total_ids, replace=False).tolist()
+    warmup_ids = chosen[:warmup_runs]
+    mask_ids = chosen[warmup_runs : warmup_runs + mask_sample_count]
+    other_ids = chosen[warmup_runs + mask_sample_count :]
 
     for sample_id in warmup_ids:
-        _run_one(sample_id, config, model_name, final_model)
+        _run_mask_stage(sample_id, config)
 
-    measurements = [
-        _run_one(sample_id, config, model_name, final_model)
-        for sample_id in measured_ids
+    mask_measurements = [
+        _run_mask_stage(sample_id, config) for sample_id in mask_ids
+    ]
+    other_stage_measurements = [
+        _run_other_stages(sample_id, config, model_name, final_model)
+        for sample_id in other_ids
     ]
     processor = platform.processor() or platform.uname().processor
     if not processor:
@@ -162,14 +207,23 @@ def run() -> dict:
         "device": "CPU",
         "cpu_model": processor,
         "torch_thread_count": torch.get_num_threads(),
-        "warmup_runs": len(warmup_ids),
-        "measured_training_images": len(measured_ids),
+        "warmup_training_images": len(warmup_ids),
+        "measured_training_images": {
+            "mask_step": len(mask_measurements),
+            "depth_load": len(other_stage_measurements),
+            "feature_step": len(other_stage_measurements),
+            "model_step": len(other_stage_measurements),
+        },
+        "feature_and_model_masks": "precomputed training-only masks_v3",
         "model_size_mb": {
             "sam_checkpoint": sam_bytes / 1_000_000,
             "estimator_constant": estimator_bytes / 1_000_000,
             "total": (sam_bytes + estimator_bytes) / 1_000_000,
         },
-        "stage_latency": _summarize(measurements),
+        "stage_latency": {
+            **_summarize(mask_measurements),
+            **_summarize(other_stage_measurements),
+        },
         "not_measured": [
             "phone hardware performance",
             "ARCore depth capture latency",
@@ -184,4 +238,15 @@ def run() -> dict:
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mask-samples", type=int, default=10)
+    parser.add_argument("--other-stage-samples", type=int, default=50)
+    parser.add_argument("--warmup-runs", type=int, default=1)
+    parser.add_argument("--torch-threads", type=int, default=4)
+    arguments = parser.parse_args()
+    run(
+        mask_sample_count=arguments.mask_samples,
+        other_stage_sample_count=arguments.other_stage_samples,
+        warmup_runs=arguments.warmup_runs,
+        torch_threads=arguments.torch_threads,
+    )

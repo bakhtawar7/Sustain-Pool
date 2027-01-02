@@ -1,0 +1,41 @@
+{
+  "model": "Model A v3 ratio median",
+  "device": "CPU",
+  "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "torch_thread_count": 4,
+  "warmup_training_images": 1,
+  "measured_training_images": {
+    "mask_step": 10,
+    "depth_load": 50,
+    "feature_step": 50,
+    "model_step": 50
+  },
+  "feature_and_model_masks": "precomputed training-only masks_v3",
+  "model_size_mb": {
+    "sam_checkpoint": 375.042383,
+    "estimator_constant": 8e-06,
+    "total": 375.042391
+  },
+  "stage_latency": {
+    "mask_step": {
+      "median_ms": 16703.543700044975,
+      "p95_ms": 20281.77130004624
+    },
+    "depth_load": {
+      "median_ms": 32.905150030273944,
+      "p95_ms": 53.00708503345959
+    },
+    "feature_step": {
+      "median_ms": 2.6706000207923353,
+      "p95_ms": 5.454060039483008
+    },
+    "model_step": {
+      "median_ms": 1.2420499697327614,
+      "p95_ms": 2.4975550244562315
+    }
+  },
+  "not_measured": [
+    "phone hardware performance",
+    "ARCore depth capture latency"
+  ]
+}

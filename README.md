@@ -55,7 +55,18 @@ Launch the local interactive demo:
 python demo/app.py
 ```
 
-The demo uses only examples backed by the training-only `masks_v3` directory and the frozen Model A v3 ratio-median configuration. It requires the local SAM checkpoint and `configs/error_ranges.yaml`, whose error ranges come from training-site cross-validation and are not a guarantee. The held-out test site has not been evaluated or used.
+The demo uses only examples backed by the training-only `masks_v3` directory and the frozen Model A v3 ratio-median configuration. It requires the local SAM checkpoint and `configs/error_ranges.yaml`, whose error ranges come from training-site cross-validation and are not a guarantee. The held-out site was evaluated once after the model was frozen; its local predictions and masks are not committed.
+
+### Frozen test evaluation
+
+The prediction-only runner accepts a CSV with exactly `Index,image_path,depth_path`. Create the required freeze marker only after reviewing and committing `configs/final_model.yaml`. The runner logs and fsyncs each completed sample; if interrupted, resume with the same manifest, config, and output directory. Do not use the evaluator until the prediction log is complete.
+
+```powershell
+python scripts/run_final_test.py --split test --samples path\to\test_samples.csv --output experiments\final_test --device cpu --torch-threads 1
+python scripts/evaluate_final_test.py --split test --predictions experiments\final_test\predictions.jsonl --output experiments\final_test\metrics.json
+```
+
+The evaluator reads labels only after prediction and reports metrics against the training-site mean baseline. Keep the prediction log, generated masks, and evaluator output out of Git.
 
 ## Dataset and model licenses
 
@@ -65,4 +76,4 @@ The demo uses only examples backed by the training-only `masks_v3` directory and
 
 ## Evaluation protocol
 
-All model selection and cross-validation use the four training sites, grouped by `Site`. Lu Xi River Ecological Region is the held-out test site and must remain untouched until the explicit modeling gate is passed. Site, Country, and condition labels are metadata for grouping/reporting only and must not be model inputs. See [day1_findings.md](reports/day1_findings.md) for the verified dataset audit and [final_results.md](reports/final_results.md) for the final-results template.
+All model selection and cross-validation use the four training sites, grouped by `Site`. Lu Xi River Ecological Region was held out for a single evaluation after the model freeze; it was not used for tuning or selection. Site, Country, and condition labels are metadata for grouping/reporting only and must not be model inputs. See [day1_findings.md](reports/day1_findings.md) for the verified dataset audit and [final_results.md](reports/final_results.md) for the measured results.

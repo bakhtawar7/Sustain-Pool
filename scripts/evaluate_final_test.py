@@ -14,7 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from scripts.run_final_test import read_prediction_log
 from src.data.greenlens import load_config, read_label_records
-from src.evaluate import report_metrics
+from src.evaluate import _dbh_band, report_metrics
 from src.inference import load_error_ranges
 
 
@@ -46,9 +46,20 @@ def _metrics_for_rows(
     )
 
 
-def _range_shares(rows: list[dict], labels_by_id: dict, p50: float, p80: float) -> dict:
+def _range_shares(
+    rows: list[dict],
+    labels_by_id: dict,
+    p50: float,
+    p80: float,
+    p90: float,
+) -> dict:
     if not rows:
-        return {"n": 0, "within_p50": None, "within_p80": None}
+        return {
+            "n": 0,
+            "within_p50": None,
+            "within_p80": None,
+            "within_p90": None,
+        }
     relative_errors = [
         abs(float(row["predicted_dbh_cm"]) - labels_by_id[row["Index"]]["dbh"])
         / abs(labels_by_id[row["Index"]]["dbh"])
@@ -58,6 +69,7 @@ def _range_shares(rows: list[dict], labels_by_id: dict, p50: float, p80: float) 
         "n": len(rows),
         "within_p50": sum(error <= p50 for error in relative_errors) / len(rows),
         "within_p80": sum(error <= p80 for error in relative_errors) / len(rows),
+        "within_p90": sum(error <= p90 for error in relative_errors) / len(rows),
     }
 
 
@@ -67,11 +79,12 @@ def _metrics_with_ranges(
     bands: list[dict],
     p50: float,
     p80: float,
+    p90: float,
 ) -> dict | None:
     metrics = _metrics_for_rows(rows, labels_by_id, bands)
     if metrics is not None:
         metrics["relative_error_range_shares"] = _range_shares(
-            rows, labels_by_id, p50, p80
+            rows, labels_by_id, p50, p80, p90
         )
     return metrics
 
@@ -122,8 +135,9 @@ def evaluate_predictions(
     ranges = error_ranges.get("relative_absolute_error", {})
     p50 = float(ranges["p50"])
     p80 = float(ranges["p80"])
-    if not (0 <= p50 <= p80):
-        raise ValueError("Configured p50/p80 relative error ranges are invalid.")
+    p90 = float(ranges["p90"])
+    if not (0 <= p50 <= p80 <= p90):
+        raise ValueError("Configured p50/p80/p90 relative error ranges are invalid.")
     bands = dataset_config["final_comparison_dbh_bands"]
 
     results = {}
@@ -152,15 +166,15 @@ def evaluate_predictions(
             "model": {
                 **(
                     _metrics_with_ranges(
-                        rows, labels_by_id, bands, p50, p80
+                        rows, labels_by_id, bands, p50, p80, p90
                     )
                     or {}
                 ),
                 "reliable": _metrics_with_ranges(
-                    reliable_rows, labels_by_id, bands, p50, p80
+                    reliable_rows, labels_by_id, bands, p50, p80, p90
                 ),
                 "unreliable": _metrics_with_ranges(
-                    unreliable_rows, labels_by_id, bands, p50, p80
+                    unreliable_rows, labels_by_id, bands, p50, p80, p90
                 ),
             },
             "mean_dbh_baseline": {
@@ -198,6 +212,8 @@ def evaluate_predictions(
                 "mask_width_px": row.get("mask_width_px"),
                 "median_depth": row.get("median_depth"),
                 "occlusion_level": label["conditions"].get("Occlusion_level"),
+                "dbh_band": _dbh_band(truth, bands),
+                "conditions": label["conditions"],
                 "qc_flags": row["qc_flags"],
                 "qc_reasons": row.get("qc_reasons", []),
             }
@@ -207,7 +223,7 @@ def evaluate_predictions(
         "training_samples_for_baseline": len(training_dbh),
         "sample_345_in_prediction_log": 345 in prediction_ids,
         "error_range_label": error_ranges.get("label"),
-        "relative_error_ranges": {"p50": p50, "p80": p80},
+        "relative_error_ranges": {"p50": p50, "p80": p80, "p90": p90},
         "scenarios": results,
         "sample_details": sample_details,
     }

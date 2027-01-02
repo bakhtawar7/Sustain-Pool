@@ -151,7 +151,13 @@ class FinalTestEvaluatorTests(unittest.TestCase):
             labels,
             training_labels,
             dataset_config,
-            {"relative_absolute_error": {"p50": 0.10, "p80": 0.20}},
+            {
+                "relative_absolute_error": {
+                    "p50": 0.10,
+                    "p80": 0.20,
+                    "p90": 0.30,
+                }
+            },
         )
 
         included = result["scenarios"]["including_sample_345"]
@@ -162,11 +168,16 @@ class FinalTestEvaluatorTests(unittest.TestCase):
         self.assertEqual(
             included["model"]["relative_error_range_shares"]["within_p50"], 1.0
         )
+        self.assertEqual(
+            included["model"]["relative_error_range_shares"]["within_p90"], 1.0
+        )
         self.assertFalse(included["sample_345_included"])
         details = result["sample_details"]
         self.assertEqual([row["Index"] for row in details], [1, 2, 3])
         self.assertEqual(details[0]["absolute_error_cm"], 1.0)
         self.assertEqual(details[0]["occlusion_level"], None)
+        self.assertEqual(details[0]["dbh_band"], "<20")
+        self.assertEqual(details[0]["conditions"]["Lighting"], "dim")
         self.assertFalse(details[0]["qc_flags"]["unreliable"])
 
 
