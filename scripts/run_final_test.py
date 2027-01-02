@@ -152,6 +152,7 @@ def build_header(
     config_path: str | Path,
     output_dir: str | Path,
     device: str,
+    torch_threads: int,
     sample_ids: list[int],
 ) -> dict:
     config_file = _resolve_from_root(config_path).resolve()
@@ -184,6 +185,7 @@ def build_header(
         "sample_list_sha256": _sha256_file(sample_file),
         "output_directory": str(output_path),
         "device": device,
+        "torch_threads": torch_threads,
         "mask_mode": "automatic",
     }
 
@@ -342,6 +344,11 @@ def run(args: argparse.Namespace) -> int:
     validate_sample_split(samples, args.split)
     _assert_inference_tree_committed()
 
+    if args.torch_threads < 1:
+        raise ValueError("--torch-threads must be positive.")
+    import torch
+
+    torch.set_num_threads(args.torch_threads)
     config_path = _resolve_from_root(args.config)
     model_config = load_final_model_config(config_path)
     dataset_config = load_config()
@@ -360,6 +367,7 @@ def run(args: argparse.Namespace) -> int:
         config_path,
         output_dir,
         args.device,
+        torch.get_num_threads(),
         [sample["Index"] for sample in samples],
     )
     logged_ids = _prepare_log(
@@ -443,6 +451,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", default="configs/final_model.yaml")
     parser.add_argument("--output", required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--torch-threads", type=int, default=1)
     parser.add_argument(
         "--dry-run",
         action="store_true",
