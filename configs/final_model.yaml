@@ -1,0 +1,53 @@
+selected_model: Model A v3 ratio median
+selection:
+  rule: "Lowest CV MAE; if candidates are within 5%, choose the simpler or faster candidate."
+  comparison_commit: 8c7ea72f4e54b8eecfb17294b7bd01808fe4382e
+  model_training_code_commit: 4ead15cb9877f220bd5b76d1829337b153e2090a
+  mask_generation_code_commit: 4ead15cb9877f220bd5b76d1829337b153e2090a
+  mask_qc_commit: d88d18733649cd949689eed7ef1085ade42f988a
+  comparison_metrics: experiments/final_comparison/metrics.json
+  test_set_evaluated: false
+  cv_mae_cm_including_sample_345: 6.068382206775908
+  cv_rmse_cm_including_sample_345: 11.196749057600769
+  cv_mae_cm_excluding_sample_345: 5.98929783234904
+  cv_rmse_cm_excluding_sample_345: 11.094830057165849
+model:
+  type: ratio_median
+  mask_version: masks_v3
+  training_samples: 293
+  training_sites:
+    - Bechtel Park
+    - Chulalongkorn Centenary Park
+    - Lumphini Park
+    - Qingcheng Mountain
+  sample_345_included_in_final_fit: true
+  seed: 42
+  reference_image_width_px: 480
+  fit_artifact:
+    path: experiments/day2_mask_v3/model_a_v3_inference.json
+    sha256: 0f80071005cc7a65b2bb805205b1fc2f8190eb38f99253b679455d49e0d6255e
+sam:
+  checkpoint: data/processed/sam_vit_b.pth
+  automatic_prompt:
+    positive_points_px:
+      - [240, 144]
+      - [240, 180]
+      - [240, 216]
+    point_labels: [1, 1, 1]
+    box_xyxy_px: [144, 0, 336, 360]
+    multimask_output: true
+    selection: "Highest-score QC-passing candidate; otherwise highest-score candidate."
+  depth_cleanup:
+    confidence_min: 0.5
+    positive_depth_required: true
+    median_depth_range_multiplier: [0.75, 1.25]
+    keep_largest_component: true
+    fill_holes: true
+mask_qc:
+  config: configs/mask_qc.yaml
+  thresholds:
+    height_fraction: {min: 0.5, max: 1.0}
+    width_fraction: {min: 0.0875, max: 0.74375}
+    area_fraction: {min: 0.028667, max: 0.395344}
+    depth_cv: {max: 0.14273}
+    components: {max: 1}

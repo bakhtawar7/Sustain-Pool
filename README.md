@@ -12,7 +12,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-The dataset, SAM checkpoint, generated masks, contact sheets, and model weights are local assets and are not included in Git. The tracked `data/processed/masks_v3_manifest.csv` contains training-mask filenames and SHA-256 hashes only, not mask images. Paths and expected image/depth dimensions are configured in `configs/baseline.yaml`. Put the GreenLens dataset and the approved SAM checkpoint at the configured paths before running data or inference commands. Do not commit dataset files, masks, contact sheets, checkpoints, or predictions.
+The dataset, SAM checkpoint, generated masks, contact sheets, and fitted model artifacts are local assets and are not included in Git. The tracked `data/processed/masks_v3_manifest.csv` contains training-mask filenames and SHA-256 hashes only, not mask images. Paths and expected image/depth dimensions are configured in `configs/baseline.yaml`. Put the GreenLens dataset and the approved SAM checkpoint at the configured paths before running data or inference commands. Do not commit dataset files, masks, contact sheets, checkpoints, fitted model artifacts, or predictions.
 
 ## Project layout
 
@@ -55,7 +55,7 @@ Launch the local interactive demo:
 python demo/app.py
 ```
 
-The demo uses only examples backed by the training-only `masks_v3` directory. It requires the local SAM checkpoint and `configs/error_ranges.yaml`. Until `configs/final_model.yaml` is created after the modeling gate, it labels the available Model A v3 settings as placeholders. It does not provide or use test-site results.
+The demo uses only examples backed by the training-only `masks_v3` directory and the frozen Model A v3 ratio-median configuration. It requires the local SAM checkpoint and `configs/error_ranges.yaml`, whose error ranges come from training-site cross-validation and are not a guarantee. The held-out test site has not been evaluated or used.
 
 ## Dataset and model licenses
 

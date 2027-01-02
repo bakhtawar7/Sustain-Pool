@@ -1,3 +1,5 @@
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -65,6 +67,74 @@ class SharedInferenceTests(unittest.TestCase):
 
         self.assertEqual(result["prediction_cm"], 20.0)
         self.assertFalse(result["placeholder"])
+
+    def test_final_model_loads_hash_verified_external_ratio(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            artifact_path = Path(temporary) / "fit.json"
+            artifact_path.write_text(
+                json.dumps({
+                    "model": "Model A v3 ratio median",
+                    "mask_version": "masks_v3",
+                    "training_samples": 293,
+                    "ratio_median": 0.25,
+                }),
+                encoding="utf-8",
+            )
+            config = {
+                "selected_model": "Model A v3 ratio median",
+                "model": {
+                    "mask_version": "masks_v3",
+                    "training_samples": 293,
+                    "fit_artifact": {
+                        "path": str(artifact_path),
+                        "sha256": hashlib.sha256(artifact_path.read_bytes()).hexdigest(),
+                    },
+                },
+            }
+            config_path = Path(temporary) / "final_model.yaml"
+            config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+
+            result = predict(
+                "Model A v3 ratio median",
+                {"width_depth_product": 80.0},
+                final_model_path=config_path,
+            )
+
+        self.assertEqual(result["prediction_cm"], 20.0)
+        self.assertEqual(result["fitted_constant"], 0.25)
+
+    def test_final_model_rejects_fit_artifact_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            artifact_path = Path(temporary) / "fit.json"
+            artifact_path.write_text(
+                json.dumps({
+                    "model": "Model A v3 ratio median",
+                    "mask_version": "masks_v3",
+                    "training_samples": 293,
+                    "ratio_median": 0.25,
+                }),
+                encoding="utf-8",
+            )
+            config = {
+                "selected_model": "Model A v3 ratio median",
+                "model": {
+                    "mask_version": "masks_v3",
+                    "training_samples": 293,
+                    "fit_artifact": {
+                        "path": str(artifact_path),
+                        "sha256": "0" * 64,
+                    },
+                },
+            }
+            config_path = Path(temporary) / "final_model.yaml"
+            config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                predict(
+                    "Model A v3 ratio median",
+                    {"width_depth_product": 80.0},
+                    final_model_path=config_path,
+                )
 
 
 if __name__ == "__main__":

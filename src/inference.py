@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import threading
 import time
 from collections import OrderedDict
@@ -270,8 +271,6 @@ def predict(
                 "Placeholder model settings are unavailable. Run the training-site "
                 "Model A v3 evaluation or wait for configs/final_model.yaml."
             )
-        import json
-
         with placeholder_path.open(encoding="utf-8") as stream:
             settings = json.load(stream)
         baseline_config = load_config()
@@ -306,10 +305,57 @@ def predict(
         model_settings = model_config.get("model", {})
         ratio = model_settings.get("ratio_median")
         if ratio is None:
-            raise ValueError(
-                "The final Model A configuration must define model.ratio_median."
-            )
+            artifact = model_settings.get("fit_artifact")
+            if not isinstance(artifact, dict):
+                raise ValueError(
+                    "The final Model A configuration must define model.ratio_median "
+                    "or a model.fit_artifact reference."
+                )
+            artifact_name = artifact.get("path")
+            expected_hash = artifact.get("sha256")
+            if not isinstance(artifact_name, str) or not artifact_name:
+                raise ValueError("The final model fit artifact must define a path.")
+            if not isinstance(expected_hash, str) or len(expected_hash) != 64:
+                raise ValueError("The final model fit artifact must define a SHA-256 hash.")
+            artifact_path = resolve_project_path(artifact_name)
+            if not artifact_path.is_file():
+                raise FileNotFoundError(
+                    f"Final model fit artifact is missing: {artifact_path}"
+                )
+            actual_hash = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+            if actual_hash.lower() != expected_hash.lower():
+                raise ValueError(
+                    f"Final model fit artifact hash mismatch: {artifact_path}"
+                )
+            with artifact_path.open(encoding="utf-8") as stream:
+                fitted_settings = json.load(stream)
+            if not isinstance(fitted_settings, dict):
+                raise ValueError(f"Invalid final model fit artifact: {artifact_path}")
+            if fitted_settings.get("model") != selected_model:
+                raise ValueError(
+                    f"Final model fit artifact names {fitted_settings.get('model')!r}, "
+                    f"not {selected_model!r}."
+                )
+            for key in (
+                "mask_version",
+                "training_samples",
+                "reference_image_width_px",
+            ):
+                expected = model_settings.get(key)
+                if expected is not None and fitted_settings.get(key) != expected:
+                    raise ValueError(
+                        f"Final model fit artifact has mismatched {key}: {artifact_path}"
+                    )
+            ratio = fitted_settings.get("ratio_median")
+            if ratio is None:
+                raise ValueError(
+                    f"Final model fit artifact has no ratio_median: {artifact_path}"
+                )
+        if isinstance(ratio, bool):
+            raise ValueError("The final Model A ratio must be a positive finite number.")
         ratio = float(ratio)
+        if not np.isfinite(ratio) or ratio <= 0:
+            raise ValueError("The final Model A ratio must be a positive finite number.")
         return {
             "prediction_cm": predict_ratio_median(features, ratio),
             "model_name": model_name,
