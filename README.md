@@ -12,7 +12,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-The dataset, SAM checkpoint, generated masks, and model weights are local assets and are not included in Git. Paths and expected image/depth dimensions are configured in `configs/baseline.yaml`. Put the GreenLens dataset and the approved SAM checkpoint at the configured paths before running data or inference commands. Do not commit dataset files, masks, checkpoints, or predictions.
+The dataset, SAM checkpoint, generated masks, contact sheets, and model weights are local assets and are not included in Git. The tracked `data/processed/masks_v3_manifest.csv` contains training-mask filenames and SHA-256 hashes only, not mask images. Paths and expected image/depth dimensions are configured in `configs/baseline.yaml`. Put the GreenLens dataset and the approved SAM checkpoint at the configured paths before running data or inference commands. Do not commit dataset files, masks, contact sheets, checkpoints, or predictions.
 
 ## Project layout
 
@@ -53,7 +53,7 @@ The demo uses only examples backed by the training-only `masks_v3` directory. It
 
 ## Dataset and model licenses
 
-- **GreenLens:** Zenodo record [10776713](https://zenodo.org/records/10776713), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **GreenLens dataset:** “Data From: An App for Tree Trunk Diameter Estimation from Coarse Optical Depth Maps,” by Zhengpeng Feng, Mingyue Xie, Amelia Holcomb, and Keshav Srinivasan, [Zenodo record 10776713](https://doi.org/10.5281/zenodo.10776713), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Segment Anything:** the SAM repository and model are distributed under [Apache License 2.0](https://github.com/facebookresearch/segment-anything/blob/main/LICENSE). This does not replace review of any separate terms that may apply to a downloaded checkpoint.
 - **Torchvision:** the library source code is under [BSD 3-Clause](https://github.com/pytorch/vision/blob/main/LICENSE). Model B references `ResNet50_Weights.IMAGENET1K_V2` and `ConvNeXt_Tiny_Weights.IMAGENET1K_V1`; these weights are ImageNet-derived. The library license is not a blanket license for their training data or every use of the weight files. Verify the applicable ImageNet and weight-specific terms before redistribution or other use that requires it.
 

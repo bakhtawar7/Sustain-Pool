@@ -20,3 +20,4 @@ experiments/**/*.tmp
 reports/figures/mask_review_*.png
 reports/figures/depth_alignment_5.png
 reports/figures/sample_image_depth.png
+/reports/figures/v3_review/
