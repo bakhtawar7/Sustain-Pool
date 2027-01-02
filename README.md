@@ -43,6 +43,12 @@ Run the training-site Model A v3 cross-validation pipeline:
 python -m src.models.model_a_v3
 ```
 
+Compare final candidates from existing training-site out-of-fold outputs:
+
+```powershell
+python -m scripts.compare_final_candidates
+```
+
 Launch the local interactive demo:
 
 ```powershell

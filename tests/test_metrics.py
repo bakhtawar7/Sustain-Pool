@@ -33,6 +33,25 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(result["by_condition"]["Lighting"]["normal"]["n"], 2)
         self.assertEqual(result["by_site"]["B"]["n"], 2)
 
+    def test_final_dbh_band_boundaries_are_unambiguous(self):
+        bands = [
+            {"name": "<20", "min": None, "max": 20},
+            {"name": "20-<50", "min": 20, "max": 50},
+            {"name": "50-100", "min": 50, "max": 100, "max_inclusive": True},
+            {"name": ">100", "min": 100, "min_inclusive": False, "max": None},
+        ]
+        result = report_metrics(
+            [19.9, 20, 49.9, 50, 100, 100.1],
+            [19.9, 20, 49.9, 50, 100, 100.1],
+            [{} for _ in range(6)],
+            bands,
+        )
+
+        self.assertEqual(
+            {name: values["n"] for name, values in result["by_dbh_band"].items()},
+            {"<20": 1, "20-<50": 2, "50-100": 2, ">100": 1},
+        )
+
     def test_mape_rejects_zero_truth(self):
         with self.assertRaises(ValueError):
             calculate_metrics([0], [1])

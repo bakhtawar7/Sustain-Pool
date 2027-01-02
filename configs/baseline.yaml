@@ -69,6 +69,22 @@ dbh_bands:
     min: 50
     max:
 
+final_comparison_dbh_bands:
+  - name: "<20"
+    min:
+    max: 20
+  - name: "20-<50"
+    min: 20
+    max: 50
+  - name: "50-100"
+    min: 50
+    max: 100
+    max_inclusive: true
+  - name: ">100"
+    min: 100
+    min_inclusive: false
+    max:
+
 masks:
   checkpoint: data/processed/sam_vit_b.pth
   checkpoint_size_bytes: 375042383

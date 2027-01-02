@@ -53,7 +53,15 @@ def _dbh_band(value: float, bands: list[dict]) -> str:
     for band in bands:
         lower = band.get("min")
         upper = band.get("max")
-        if (lower is None or value >= lower) and (upper is None or value < upper):
+        lower_matches = (
+            lower is None
+            or (value >= lower if band.get("min_inclusive", True) else value > lower)
+        )
+        upper_matches = (
+            upper is None
+            or (value <= upper if band.get("max_inclusive", False) else value < upper)
+        )
+        if lower_matches and upper_matches:
             return band["name"]
     raise ValueError(f"DBH {value} cm does not fit any configured band.")
 
