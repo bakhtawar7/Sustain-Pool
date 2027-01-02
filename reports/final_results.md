@@ -281,4 +281,14 @@ The SAM checkpoint is 375.042383 MB; the estimator constant is 0.000008 MB; toge
 
 ## Next steps
 
-Verify the README setup in a fresh environment, then commit and tag the completed documentation. Phone performance and ARCore depth-capture latency require separate on-device measurement.
+## Interactive demo verification
+
+The local Gradio demo was launched without sharing or deployment. Its training-only gallery showed sample 61's cached estimate (33.2 cm) in 0.11 s. Uploading training sample 62 with its matching depth text file produced an automatic estimate of 123.0 cm; measured stage times were load/depth 0.11 s, SAM embedding 49.44 s, SAM mask selection 0.70 s, features 0.01 s, QC 0.03 s, ratio 0.01 s, render 0.09 s, total 50.38 s. Clicking the trunk on that result produced the explicitly assisted estimate of 75.5 cm in 0.47 s, reusing the cached embedding (0.00 s embedding, 0.36 s mask selection, 0.01 s features, 0.01 s QC, 0.00 s ratio, 0.07 s render).
+
+The initial browser check exposed that Gradio 6.34 interpreted `file_types=["text"]` as `.csv`/`.tsv` only. The upload filter now explicitly permits `.txt`, `.csv`, and `.tsv`; the matching `.txt` depth file was accepted and inference completed. The full test suite passed (44 tests), and Python compilation and `git diff --check` passed. A browser automation wait initially looked for the automatic heading in the assisted panel and timed out; the assisted callback itself completed, and the visible result and timings were then confirmed.
+
+Only gallery sample 61 and uploaded/click-assisted training sample 62 were exercised in the browser. Other uploads, mobile browsers, phone hardware, and live ARCore capture were not tested. In a separate cold-start measurement, importing the demo took 38.59 s and preparing its 12-item gallery cache took 2.23 s.
+
+## Next steps
+
+Pursue broader independent-site validation and, when authorized, measure latency on phone hardware and with live ARCore depth capture. Do not tune the frozen model or thresholds against the held-out site.
