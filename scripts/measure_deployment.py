@@ -140,12 +140,20 @@ def run() -> dict:
         or checkpoint.stat().st_size != config["masks"]["checkpoint_size_bytes"]
     ):
         raise FileNotFoundError(f"SAM checkpoint is missing or incomplete: {checkpoint}")
-    model_settings = final_model.get("model", {})
-    if "ratio_median" not in model_settings:
-        raise ValueError("Final Model A configuration is missing model.ratio_median.")
+    ratio_constant = final_model.get("fitted_ratio_constant")
+    if (
+        isinstance(ratio_constant, bool)
+        or not isinstance(ratio_constant, (int, float))
+        or not np.isfinite(ratio_constant)
+        or ratio_constant <= 0
+    ):
+        raise ValueError(
+            "Final model configuration must define a positive finite "
+            "fitted_ratio_constant."
+        )
     sam_bytes = checkpoint.stat().st_size
     estimator_bytes = np.asarray(
-        float(model_settings["ratio_median"]),
+        float(ratio_constant),
         dtype=np.float64,
     ).nbytes
 
